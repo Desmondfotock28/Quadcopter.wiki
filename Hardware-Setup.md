@@ -26,7 +26,10 @@ Complete assembly and configuration guide for the F450 autonomous quadcopter bui
 | **RPi Mounting Plate** | 3D Printed | Custom designed | Secure RPi4B integration |
 | **Camera Mounting Plate** | 3D Printed | Custom designed | Depth camera positioning |
 
-![RPi Mounting Plate](assets/pixhawx_rpi4.png)
+<p align="center">
+  <img src="assets/pixhawx_rpi4.png" alt="RPi Mounting Plate" width="400"><br>
+  <b>RPi Mounting Plate</b>
+</p>
 
 
 ## Assembly Process
