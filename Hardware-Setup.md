@@ -27,7 +27,7 @@ Complete assembly and configuration guide for the F450 autonomous quadcopter bui
 | **Camera Mounting Plate** | 3D Printed | Custom designed | Depth camera positioning |
 
 ![RPi Mounting Plate](assets/pixhawx_rpi4.png)
-*[PLACEHOLDER: Component photos - Individual parts with labels]*
+
 
 ## Assembly Process
 
