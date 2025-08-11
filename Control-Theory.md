@@ -2,8 +2,10 @@
 
 Mathematical foundations and dynamic modeling for the F450 quadcopter control system.
 
-![Control System Architecture](../assets/model.PNG)
-*Control system overview showing the complete control architecture*
+<p align="center">
+  <img src="assets/control_loop3.png" alt="Control_loop"><br>
+  <b> Control Architecture</b>
+</p>
 
 ## Control Objectives
 
