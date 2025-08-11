@@ -173,7 +173,7 @@ Where:
 - $I_M$ = inertia moment of the rotor
 - $l$ = distance between rotor and center of mass
 
-*Note: Usually the effect of $\dot{\omega}_i$ is considered small and thus omitted.*
+Note: Usually the effect of $\dot{\omega}_i$ is considered small and thus omitted.
 
 ### Actuator Constraints
 
