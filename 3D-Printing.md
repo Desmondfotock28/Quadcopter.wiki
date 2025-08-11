@@ -2,9 +2,18 @@
 
 Custom 3D printed mounting solutions for integrating Raspberry Pi and depth camera with the F450 drone frame.
 
+
+**Custom 3D Model for Camera Mounting**
 <p align="center">
-  <img src="assets/MountingSoln.png" alt="3D custom Parts"><br>
-  <b> Mounting Solutions</b>
+  <img src="assets/Camera_holder_mountimg.png" alt="Camera Mounting Plate"><br>
+  <b>Camera Mounting Plate</b>
+</p>
+
+
+**Custom 3D Model for Mounting the RPi and Pixhawk**
+<p align="center">
+  <img src="assets/pixhawx_rpi4.png" alt="RPi Mounting Plate"><br>
+  <b>RPi Mounting Plate</b>
 </p>
 
 ## Overview
