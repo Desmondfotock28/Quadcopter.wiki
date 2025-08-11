@@ -2,7 +2,10 @@
 
 Custom 3D printed mounting solutions for integrating Raspberry Pi and depth camera with the F450 drone frame.
 
-*[PLACEHOLDER: Photo of both mounting plates installed on the F450 drone]*
+<p align="center">
+  <img src="assets/MountingSoln.png" alt="3D custom Parts"><br>
+  <b> Mounting Solutions</b>
+</p>
 
 ## Overview
 
