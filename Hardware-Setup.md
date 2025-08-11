@@ -49,10 +49,11 @@ TBD
 ![Power System Layout](assets/Power_Layout.png)
 *Power system wiring diagram showing connections between battery, converter, and components*
 
-- **Main Battery**: LiPo 3S/4S for motors and flight controller
-- **RPi Power**: 5V regulator from main battery
+- **Main Battery**: 11.3V LiPo 3S/4S for motors and flight controller
+- **RPi Power**: 5V regulator through buck converter main battery
 - **Camera Power**: USB power from Raspberry Pi
 - **Backup Systems**: Consider redundancy for critical components
+- **PDB**: Power Distribution Board
 
 ## Wiring & Connections
 
