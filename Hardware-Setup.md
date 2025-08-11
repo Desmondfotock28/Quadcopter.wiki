@@ -33,6 +33,12 @@ Complete assembly and configuration guide for the F450 autonomous quadcopter bui
 </p>
 
 
+**Custom 3D Model for Camera Mounting**
+<p align="center">
+  <img src="assets/Camera_holder_mountimg.png" alt="Camera Mounting Plate"><br>
+  <b>Camera Mounting Plate</b>
+</p>
+
 ## Assembly Process
 
 TBD
