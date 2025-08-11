@@ -17,10 +17,8 @@ Our control system aims to enable:
 
 ### Reference Frames and Coordinates
 
-*[PLACEHOLDER: Coordinate system diagram showing inertial and body frames]*
-
 <div align="center">
-  <img src="../assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics" height="300"><br>
+  <img src="/assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics" height="300"><br>
   <sub><b>Figure:</b> The inertial and body frames of a quadcopter</sub>
 </div>
 
