@@ -17,12 +17,10 @@ Our control system aims to enable:
 
 ### Reference Frames and Coordinates
 
-*[PLACEHOLDER: Coordinate system diagram showing inertial and body frames]*
-
-<div align="center">
-  <img src="../assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics" height="300"><br>
-  <sub><b>Figure:</b> The inertial and body frames of a quadcopter</sub>
-</div>
+<p align="center">
+  <img src="assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics"><br>
+  <b> The inertial and body frames of a quadcopter</b>
+</p>
 
 The quadcopter structure includes the corresponding angular velocities, torques and forces created by the four rotors (numbered from 1 to 4).
 
@@ -175,7 +173,7 @@ Where:
 - $I_M$ = inertia moment of the rotor
 - $l$ = distance between rotor and center of mass
 
-*Note: Usually the effect of $\dot{\omega}_i$ is considered small and thus omitted.*
+Note: Usually the effect of $\dot{\omega}_i$ is considered small and thus omitted.
 
 ### Actuator Constraints
 
