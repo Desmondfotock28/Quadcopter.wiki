@@ -17,10 +17,10 @@ Our control system aims to enable:
 
 ### Reference Frames and Coordinates
 
-<div align="center">
-  <img src="/assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics" height="300"><br>
-  <sub><b>Figure:</b> The inertial and body frames of a quadcopter</sub>
-</div>
+<p align="center">
+  <img src="assets/dynamic_model.jpg" alt="F450 Quadcopter Dynamics"><br>
+  <b> The inertial and body frames of a quadcopter</b>
+</p>
 
 The quadcopter structure includes the corresponding angular velocities, torques and forces created by the four rotors (numbered from 1 to 4).
 
