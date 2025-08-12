@@ -250,8 +250,6 @@ T_1 & T_2 & T_3 & T_4
 \end{bmatrix}^T
 ```
 
-*[PLACEHOLDER: State-space representation block diagram]*
-
 ## Optimal Control Formulations
 
 ### Continuous-Time Optimal Control
