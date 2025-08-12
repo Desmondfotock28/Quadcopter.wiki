@@ -279,6 +279,7 @@ proportional, integral and derivative elements of the PID controller.
 
 ## Feedback Linearization
 Feedback linearization approaches like input-output linearization and state-space linearization transform the nonlinear quadcopter system into a linear one. The transformed mathematical model and the original system are diffeomorphisms; therefore, the nonlinear parts of the system are still concerned for further control algorithm design.
+
 The main motivation of doing this is to obtain a more accurate linearized predictive model for applying model predictive control and decrease the calculate complexity of optimizing the control inputs for Quadcopter applications.
 
 ## Related Documentation
