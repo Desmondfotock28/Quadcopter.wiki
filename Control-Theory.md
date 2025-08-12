@@ -251,9 +251,6 @@ T_1 & T_2 & T_3 & T_4
 ```
 
 ## Optimal Control Formulations
-
-### Continuous-Time Optimal Control
-
 The trajectory optimization problem in continuous time:
 ```math
 \begin{align*}
