@@ -298,7 +298,7 @@ vector W is defined as:
 ```math
 W = h(X)
 ```
-Where $h(X)$ is a diffeomorphism from $X$ to $W$ that ensures the new state vector W describe the same system as $X$.
+Where $h(X)$ is a diffeomorphism from $X$ to $W$ that ensures the new state vector W describe the same system as $X$. The $h(X)$ is determined by taking Lie derivatives of $i\in {x; y; z; \psi}$ respect to $f(x)$ until former control inputs $T$ appear in the nth Lie derivative, then take the 0th to the n − 1th Lie derivatives as the diffeomorphism $h(X)$.
 
 ## Related Documentation
 
