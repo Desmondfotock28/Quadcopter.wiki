@@ -95,18 +95,7 @@ Our cost function balances multiple objectives:
 - Thrust limits: Motor saturation bounds
 - Rate limits: Actuator bandwidth limitations
 
-```python
-def setup_constraints():
-    # State bounds
-    x_min = [-5, -5, 0, -3, -3, -3, -π/4, -π/4, -π, -2, -2, -2]
-    x_max = [5, 5, 10, 3, 3, 3, π/4, π/4, π, 2, 2, 2]
-    
-    # Control bounds (motor thrusts)
-    u_min = [0.1, 0.1, 0.1, 0.1]  # Minimum thrust
-    u_max = [2.0, 2.0, 2.0, 2.0]  # Maximum thrust
-    
-    return x_min, x_max, u_min, u_max
-```
+
 
 ## Performance Analysis
 
