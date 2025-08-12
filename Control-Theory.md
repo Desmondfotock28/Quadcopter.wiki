@@ -292,6 +292,14 @@ The control law $\mathbf{V} \in \mathbb{R}^{4\times 1}$ that linearizes the nonl
 ```math
 \mathbf{V} = \alpha(\mathbf{X}) + \beta(\mathbf{X})\,\mathbf{T}
 ```
+Where $\alpha(\mathbf{X})$ is a 4x1 vector of scalar functions and $\beta(\mathbf{X})$ is a 4x4 matrix of scalar functions. To determine the control law $V$ , a new state vector $W$ is defined as: 
+
+vector W is defined as:
+```math
+W = h(X)
+```
+Where $h(X)$ is a diffeomorphism from $X$ to $W$ that ensures the new state vector W describe the same system as $X$.
+
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
