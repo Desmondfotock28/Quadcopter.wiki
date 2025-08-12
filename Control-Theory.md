@@ -1,7 +1,5 @@
 # Control Theory & Mathematical Modeling
 
-Mathematical foundations and dynamic modeling for the F450 quadcopter control system.
-
 <p align="center">
   <img src="assets/control_loop3.png" alt="Control_loop"><br>
   <b> Control Architecture</b>
@@ -16,6 +14,8 @@ Our control system aims to enable:
 - **Advanced control strategies** beyond basic PID controllers
 
 ## Mathematical Model of Quadcopter
+
+Mathematical foundations and dynamic modeling for the F450 quadcopter control system.
 
 ### Reference Frames and Coordinates
 
