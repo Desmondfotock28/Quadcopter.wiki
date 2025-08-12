@@ -276,6 +276,9 @@ u(t) = K_P e(t) + K_I \int_0^t e(\tau) \, d\tau + K_D \frac{d}{dt} e(t)
 in which $u(t)$ is the control input, $e(t)$ is the difference between the desired state
 $x_d(t)$ and the present state $x(t)$, and $K_P$ , $K_I$ and $K_D$ are the parameters for the
 proportional, integral and derivative elements of the PID controller.
+
+## Feedback Linearization
+
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
