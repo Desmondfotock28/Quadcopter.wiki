@@ -288,7 +288,10 @@ The main task of the proposed controller is to let the quadcopter track a given 
 x & y & z & \psi
 \end{bmatrix}^\mathsf{T}
 ```
-
+The control law $\mathbf{V} \in \mathbb{R}^{4\times 1}$ that linearizes the nonlinear model is given by:
+```math
+\mathbf{V} = \alpha(\mathbf{X}) + \beta(\mathbf{X})\,\mathbf{T}
+```
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
