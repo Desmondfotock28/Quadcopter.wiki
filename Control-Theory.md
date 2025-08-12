@@ -286,7 +286,7 @@ The main task of the proposed controller is to let the quadcopter track a given 
 ```math
 \mathbf{Y} = \begin{bmatrix}
 x & y & z & \psi
-\end{bmatrix}^\maths
+\end{bmatrix}^\mathsf{T}
 ```
 
 ## Related Documentation
