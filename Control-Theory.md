@@ -262,6 +262,7 @@ The trajectory optimization problem in continuous time:
 \mathbf{x}(\tau) \in \mathbb{X}, \quad \mathbf{u}(\tau) \in \mathbb{U}
 \end{align*}
 ```
+in which $J$ is the cost performance
 ## PID Controller 
 To stabilize the quadcopter, a PID controller is used in cascade with an NMPC controller. The PID controller offers advantages such as a simple structure and ease of implementation. The general form of the PID controller is:
 
@@ -272,7 +273,9 @@ e(t) = x_d(t) - x(t)
 ```math
 u(t) = K_P e(t) + K_I \int_0^t e(\tau) \, d\tau + K_D \frac{d}{dt} e(t)
 ```
-
+in which $u(t)$ is the control input, $e(t)$ is the difference between the desired state
+$x_d(t)$ and the present state $x(t)$, and $K_P$ , $K_I$ and $K_D$ are the parameters for the
+proportional, integral and derivative elements of the PID controller.
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
