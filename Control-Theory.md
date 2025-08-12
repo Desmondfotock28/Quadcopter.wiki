@@ -300,6 +300,15 @@ W = h(X)
 ```
 Where $h(X)$ is a diffeomorphism from $X$ to $W$ that ensures the new state vector W describe the same system as $X$. The $h(X)$ is determined by taking Lie derivatives of $i\in \{x; y; z; \psi \}$ respect to $f(x)$ until former control inputs $T$ appear in the nth Lie derivative, then take the 0th to the n − 1th Lie derivatives as the diffeomorphism $h(X)$.
 
+Thus, the quadcopter system is linearized into the linear statespace model bellow:
+```math
+\dot{\mathbf{W}} = A \mathbf{W} + B \mathbf{V}
+```
+```math
+\mathbf{Y} = C \mathbf{W}
+```
+
+
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
