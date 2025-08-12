@@ -308,6 +308,31 @@ Thus, the quadcopter system is linearized into the linear statespace model bello
 \mathbf{Y} = C \mathbf{W}
 ```
 
+```math
+\[
+A =
+\begin{bmatrix}
+A_1 & 0^{4\times4} & 0^{4\times4} & 0^{4\times2} \\
+0^{4\times4} & A_1 & 0^{4\times4} & 0^{4\times2} \\
+0^{4\times4} & 0^{4\times4} & A_1 & 0^{4\times2} \\
+0^{2\times4} & 0^{2\times4} & 0^{2\times4} & A_2
+\end{bmatrix},
+\quad
+A_1 = 
+\begin{bmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 
+\end{bmatrix},
+\quad
+A_2 = 
+\begin{bmatrix}
+0 & 1 \\
+0 & 0 
+\end{bmatrix}
+\]
+```
 
 ## Related Documentation
 
