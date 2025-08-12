@@ -309,7 +309,6 @@ Thus, the quadcopter system is linearized into the linear statespace model bello
 ```
 
 ```math
-\[
 A =
 \begin{bmatrix}
 A_1 & 0^{4\times4} & 0^{4\times4} & 0^{4\times2} \\
@@ -331,9 +330,24 @@ A_2 =
 0 & 1 \\
 0 & 0 
 \end{bmatrix}
-\]
-```
 
+```
+B = 
+\begin{bmatrix}
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 
+\end{bmatrix},
+\quad
+A_2 = 
+\begin{bmatrix}
+0 & 1 \\
+0 & 0 
+\end{bmatrix}
+\]
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
