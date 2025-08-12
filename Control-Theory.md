@@ -262,7 +262,18 @@ The trajectory optimization problem in continuous time:
 \mathbf{x}(\tau) \in \mathbb{X}, \quad \mathbf{u}(\tau) \in \mathbb{U}
 \end{align*}
 ```
+## PID Controller 
+To stabilize the quadcopter, a PID controller is used in cascade with an NMPC controller. The PID controller offers advantages such as a simple structure and ease of implementation. The general form of the PID controller is:
 
+```math
+\[
+e(t) = x_d(t) - x(t)
+\]
+
+\[
+u(t) = K_P e(t) + K_I \int_0^t e(\tau) \, d\tau + K_D \frac{d}{dt} e(t)
+\]
+```
 
 ## Related Documentation
 
