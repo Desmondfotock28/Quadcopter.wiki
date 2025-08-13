@@ -2,12 +2,6 @@
 
 Roadmap and implementation plans for SLAM, and vision-based autonomous navigation capabilities.
 
-<p align="center">
-  <img src="assets/SLAM.png" alt="Visual base slam"><br>
-  <b>Visual base SLAM</b>
-</p>
-
-
 ## Vision System Objectives
 
 Our computer vision implementation aims to enable:
@@ -64,7 +58,10 @@ def calibrate_realsense_camera():
 ## SLAM Implementation
 
 ### Visual-Inertial SLAM Architecture
-*[PLACEHOLDER: SLAM system architecture diagram showing sensor fusion]*
+<p align="center">
+  <img src="assets/SLAM.png" alt="Visual base slam"><br>
+  <b>Visual base SLAM</b>
+</p>
 
 **Planned SLAM Framework**: **ORB-SLAM3** or **OpenVSLAM**
 - **Visual features**: ORB (Oriented FAST and Rotated BRIEF) descriptors
