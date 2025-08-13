@@ -1,6 +1,6 @@
 # Computer Vision & Autonomous Navigation
 
-Roadmap and implementation plans for SLAM, and vision-based autonomous navigation capabilities.
+Roadmap and implementation plans for SLAM, object detection and vision-based autonomous navigation capabilities.
 
 ## Vision System Objectives
 
