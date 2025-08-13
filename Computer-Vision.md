@@ -1,8 +1,12 @@
 # Computer Vision & Autonomous Navigation
 
-Roadmap and implementation plans for SLAM, object detection, and vision-based autonomous navigation capabilities.
+Roadmap and implementation plans for SLAM, and vision-based autonomous navigation capabilities.
 
-*[PLACEHOLDER: Computer vision system overview showing sensor integration and processing pipeline]*
+<p align="center">
+  <img src="assets/SLAM.png" alt="Visual base slam"><br>
+  <b>Visual base SLAM</b>
+</p>
+
 
 ## Vision System Objectives
 
