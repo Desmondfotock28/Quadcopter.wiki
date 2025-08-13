@@ -250,11 +250,8 @@ T_1 & T_2 & T_3 & T_4
 \end{bmatrix}^T
 ```
 
-*[PLACEHOLDER: State-space representation block diagram]*
-
 ## Optimal Control Formulations
-
-### Continuous-Time Optimal Control
+Optimal control is a mathematical framework for determining control actions that minimize  a given performance criterion while satisfying system dynamics and constraints. It provides a unified way to incorporate hard and soft constraints, desired set points, and system action reaction behaviour within common boundary conditions. This approach is particularly well suited for complex, dynamic systems such as quadcopters, where precise performance and constraint handling are essential
 
 The trajectory optimization problem in continuous time:
 ```math
@@ -265,66 +262,114 @@ The trajectory optimization problem in continuous time:
 \mathbf{x}(\tau) \in \mathbb{X}, \quad \mathbf{u}(\tau) \in \mathbb{U}
 \end{align*}
 ```
-
-### Discrete-Time NMPC Formulation
-
-The control problem is to regulate the state to track a reference trajectory. In discrete-time NMPC formulation, this is achieved by solving the optimization problem at current state $x_k$:
-
-```math
-\begin{align*}
-V(\mathrm{x}_k) = \min_{\mathbf{u}_k, \mathbf{x}_k} \; & V_f(\mathrm{x}_{k+N|k}) + \sum_{i=0}^{N-1} L(\mathrm{x}_{k+i|k}, \mathrm{u}_{k+i|k}) \\
-\text{s.t.} \quad & \mathrm{x}_{k|k} = \mathrm{x}_k, \\
-& \mathrm{x}_{k+i+1|k} = f_{rk4}(\mathrm{x}_{k+i|k}, \mathrm{u}_{k+i|k}), \quad \forall i \in \mathbb{I}_{[0, N-1]}, \\
-& \mathrm{x}_{k+i|k} \in \mathbb{X}, \quad \mathrm{u}_{k+i|k} \in \mathbb{U}, \\
-& \mathrm{x}_{k+N|k} \in \mathbb{X}_f.
-\end{align*}
-```
-
-### Cost Function Design
+in which $J$ is the cost performance
+## PID Controller 
+To stabilize the quadcopter, a PID controller is used in cascade with an NMPC controller. The PID controller offers advantages such as a simple structure and ease of implementation. The general form of the PID controller is:
 
 ```math
-L( \mathrm{x}_{k+i|k},  \mathrm{u}_{k+i|k}) = \left\| \mathrm{x}_{k+i|k} -  \mathrm{x}_r \right\|_Q^2 + \left\|  \mathrm{u}_{k+i|k} -  \mathrm{u}_r \right\|_R^2
+e(t) = x_d(t) - x(t)
+
+```
+```math
+u(t) = K_P e(t) + K_I \int_0^t e(\tau) \, d\tau + K_D \frac{d}{dt} e(t)
+```
+in which $u(t)$ is the control input, $e(t)$ is the difference between the desired state
+$x_d(t)$ and the present state $x(t)$, and $K_P$ , $K_I$ and $K_D$ are the parameters for the
+proportional, integral and derivative elements of the PID controller.
+
+## Feedback Linearization
+Feedback linearization approaches like input-output linearization and state-space linearization transform the nonlinear quadcopter system into a linear one. The transformed mathematical model and the original system are diffeomorphisms; therefore, the nonlinear parts of the system are still concerned for further control algorithm design.
+
+The main motivation of doing this is to obtain a more accurate linearized predictive model for applying model predictive control and decrease the calculate complexity of optimizing the control inputs for Quadcopter applications.
+### Approach
+The main task of the proposed controller is to let the quadcopter track a given translation trajectory and follow a given yaw angle. Therefore, the outputs are chosen as:
+```math
+\mathbf{Y} = \begin{bmatrix}
+x & y & z & \psi
+\end{bmatrix}^\mathsf{T}
+```
+The control law $\mathbf{V} \in \mathbb{R}^{4\times 1}$ that linearizes the nonlinear model is given by:
+```math
+\mathbf{V} = \alpha(\mathbf{X}) + \beta(\mathbf{X})\,\mathbf{T}
+```
+Where $\alpha(\mathbf{X})$ is a 4x1 vector of scalar functions and $\beta(\mathbf{X})$ is a 4x4 matrix of scalar functions. To determine the control law $V$ , a new state vector $W$ is defined as: 
+
+vector W is defined as:
+```math
+W = h(X)
+```
+Where $h(X)$ is a diffeomorphism from $X$ to $W$ that ensures the new state vector W describe the same system as $X$. The $h(X)$ is determined by taking Lie derivatives of $i\in \{x; y; z; \psi \}$ respect to $f(x)$ until former control inputs $T$ appear in the nth Lie derivative, then take the 0th to the n − 1th Lie derivatives as the diffeomorphism $h(X)$.
+
+Thus, the quadcopter system is linearized into the linear statespace model bellow:
+```math
+\dot{\mathbf{W}} = A \mathbf{W} + B \mathbf{V}
+```
+```math
+\mathbf{Y} = C \mathbf{W}
 ```
 
 ```math
-V_f( \mathrm{x}_{k+N|k}) = \left\|  \mathrm{x}_{k+N|k} -  \mathrm{x}_r \right\|_P^2
+A =
+\begin{bmatrix}
+A_1 & 0^{4\times4} & 0^{4\times4} & 0^{4\times2} \\
+0^{4\times4} & A_1 & 0^{4\times4} & 0^{4\times2} \\
+0^{4\times4} & 0^{4\times4} & A_1 & 0^{4\times2} \\
+0^{2\times4} & 0^{2\times4} & 0^{2\times4} & A_2
+\end{bmatrix},
+\quad
+A_1 = 
+\begin{bmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 
+\end{bmatrix},
+\quad
+A_2 = 
+\begin{bmatrix}
+0 & 1 \\
+0 & 0 
+\end{bmatrix}
+
 ```
+```math
+B = 
+\begin{bmatrix}
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\quad
 
-Where Q, R, P are positive semi-definite weight matrices that define the trade-off between:
-- **State tracking accuracy** (Q matrix)
-- **Control effort** (R matrix)  
-- **Terminal state penalty** (P matrix)
-
-*[PLACEHOLDER: NMPC optimization visualization showing prediction horizon and cost function]*
-
-## Implementation Tools
-
-### NMPC Solver Framework
-
-For NMPC implementation, we use **Acados** - a fast and embedded-friendly optimization solver designed for real-time model predictive control applications.
-
-**Key Features**:
-- Real-time performance suitable for control loops
-- Support for nonlinear dynamics and constraints
-- Multiple integration and QP solver options
-- Python and MATLAB interfaces
-
-**Installation**: See detailed Acados installation instructions in **[Installation Guide](Installation-Guide#nmpc-solver-setup-acados)**
-
-## Control Performance Metrics
-
-### Tracking Performance
-- **Position tracking error**: $\|p(t) - p_{\text{ref}}(t)\|$
-- **Velocity tracking error**: $\|v(t) - v_{\text{ref}}(t)\|$
-- **Attitude tracking error**: $\|\eta(t) - \eta_{\text{ref}}(t)\|$
-
-### Computational Performance
-- **Solve time**: Real-time constraint $< 10ms$ per iteration
-- **Convergence rate**: Number of optimization iterations
-- **Memory usage**: Embedded system constraints
-
-*[PLACEHOLDER: Performance comparison plots - NMPC vs PID vs other controllers]*
-
+C^T = 
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 1
+\end{bmatrix},
+```
 ## Related Documentation
 
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm development and code structure
