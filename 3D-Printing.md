@@ -22,18 +22,31 @@ To cleanly integrate the Raspberry Pi 4B and Intel RealSense camera with the F45
 
 ## Component Design
 
-### Raspberry Pi Mounting Plate
+### Raspberry Pi Mounting System (Two-Plate Design)
 
-**Purpose**: Secure mounting of RPi4B to F450 frame
+**Purpose**: Dual-plate system for mounting both Pixhawk and RPi4B in a stacked configuration
 
 **Design Features**:
+- Bottom plate: Mounts to F450 frame and holds Pixhawk
+- Top plate: Connects via standoffs and holds RPi4B
+- Both plates use identical design for simplicity (same RPi4B hole pattern)
+- Corner cutouts to accommodate GPS pole without interference
 - Compatible with RPi4B mounting holes (65mm x 56mm spacing)
-- Mounts directly to F450 frame rails using M3 screws
+- Uses M2 hardware throughout for standardization (matching RPi4B hole size)
+- Double-sided tape mounting for vibration dampening
 - Cable routing channels for clean wiring
 - Open design for passive cooling and port access
 
+**Design Philosophy**:
+- Single plate design used for both levels to simplify manufacturing
+- RPi4B hole pattern on both plates (even though bottom plate holds Pixhawk)
+- Corner cutouts present on both plates for consistency, though only needed for bottom
+- Standardization reduces complexity and printing errors
+
 **Specifications**:
 - Material: PLA
+- Hardware: M2 screws and standoffs (standardized to match RPi4B requirements)
+- Mounting: Double-sided tape for frame attachment and Pixhawk
 
 ### Camera Mounting Plate  
 
@@ -46,7 +59,7 @@ To cleanly integrate the Raspberry Pi 4B and Intel RealSense camera with the F45
 - Integrated cable management for USB connection
 
 **Specifications**:
-- Material: PETG (better vibration resistance)
+- Material: PLA
 
 ## Design Considerations
 
@@ -60,13 +73,13 @@ To cleanly integrate the Raspberry Pi 4B and Intel RealSense camera with the F45
 - Designed for standard FDM 3D printing
 - Minimal support structures required
 - Print orientation optimized for strength
-- Standard materials (PLA/PETG)
+- Standard materials (PLA)
 
 ## Print Settings
 
 **Recommended Settings**:
 ```
-Material: PLA (RPi mount), PETG (camera mount)
+Material: PLA (all components)
 Layer Height: 0.2mm
 Infill: 20%
 Print Speed: 60mm/s
@@ -76,10 +89,13 @@ Supports: Minimal (only where necessary)
 ## Installation Process
 
 ### RPi Mounting Plate
-1. Secure mounting plate to F450 frame using M3 screws
-2. Install RPi4B on plate using standoffs and M3 screws
-3. Route power and data cables through integrated channels
-4. Secure loose cables with zip ties
+1. Attach bottom mounting plate to F450 frame using double-sided tape
+2. Mount Pixhawk to the bottom plate using double-sided tape
+3. Install M2 standoffs from the bottom mounting plate
+4. Secure top mounting plate to the standoffs with M2 screws
+5. Mount RPi4B to top plate using shorter M2 standoffs and screws
+6. Route power and data cables through integrated channels
+7. Secure loose cables with zip ties
 
 ### Camera Mounting Plate
 1. Attach RealSense camera to mounting plate
@@ -90,33 +106,29 @@ Supports: Minimal (only where necessary)
 ## Lessons Learned
 
 **What Worked Well**:
-- Direct frame mounting provides solid attachment
+- Double-sided tape mounting provides excellent vibration isolation
+- M2 hardware standardization simplified procurement (only one size needed)
+- Single plate design for both levels reduced design and printing time
+- Corner cutouts successfully prevent GPS pole interference
+- Two-plate stacked design efficiently uses vertical space
 - Cable routing channels significantly improve cable management
-- PETG material choice good for vibration-prone camera mount
 - Minimal support structures kept post-processing simple
-
-**Design Improvements**:
-- Could add more cable strain relief points
-- Slightly larger clearances would ease assembly
-- Consider integrated vibration damping for camera
 
 ## Files Available
 
-The STL files and design sources are available in the project repository:
+The custom 3D printed parts are available in the project repository:
 ```
-hardware/3d_models/
-├── rpi4b_mounting_plate.stl      # Ready-to-print STL
-├── camera_mounting_plate.stl     # Ready-to-print STL
-└── print_settings.txt           # Recommended settings
+hardware/cad_models/
+├── pixhaw_top_mounting.STEP      # Mounting plate (3D printed, used for both levels)
+└── camera_holder.STEP             # Camera mounting bracket (3D printed)
 ```
+Note: The same mounting plate design (`pixhaw_top_mounting.STEP`) is 3D printed twice - once for the bottom plate and once for the top plate to maintain design simplicity.
 
 ## Skills Demonstrated
 
 - **CAD Design**: Creating functional components from requirements
 - **Design for Manufacturing**: Optimizing for 3D printing constraints  
 - **System Integration**: Mechanical integration with existing hardware
-- **Iterative Design**: Testing and refining designs based on real-world use
-
 ## Related Documentation
 
 - **[Hardware Setup](Hardware-Setup)** - Installation guide using these components
