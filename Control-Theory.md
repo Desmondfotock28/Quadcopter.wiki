@@ -116,8 +116,8 @@ I\dot{\boldsymbol{\nu}} + \boldsymbol{\nu} \times (I\boldsymbol{\nu}) + \boldsym
 \end{bmatrix}
 - I_r
 \begin{bmatrix}
-\frac{p}{I_{xx}} \\
--\frac{q}{I_{yy}} \\
+\frac{q}{I_{xx}} \\
+-\frac{p}{I_{yy}} \\
 0
 \end{bmatrix}
 \omega_\Gamma
