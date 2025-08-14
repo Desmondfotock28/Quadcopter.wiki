@@ -2,7 +2,7 @@
 
 Detailed documentation of our Nonlinear Model Predictive Control implementation for autonomous quadcopter trajectory tracking.
 
-*[PLACEHOLDER: NMPC algorithm overview flowchart showing the complete implementation pipeline]*
+<!--- just ---> 
 
 ## Implementation Overview
 
