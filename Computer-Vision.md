@@ -1,8 +1,6 @@
 # Computer Vision & Autonomous Navigation
 
-Roadmap and implementation plans for SLAM, object detection, and vision-based autonomous navigation capabilities.
-
-*[PLACEHOLDER: Computer vision system overview showing sensor integration and processing pipeline]*
+Roadmap and implementation plans for SLAM, object detection and vision-based autonomous navigation capabilities.
 
 ## Vision System Objectives
 
@@ -15,52 +13,146 @@ Our computer vision implementation aims to enable:
 ## Sensor Setup
 
 ### Intel RealSense Depth Camera Integration
-*[PLACEHOLDER: RealSense camera mounting photos showing installation on custom 3D printed plate]*
+
 
 **Sensor Specifications**:
-- **Model**: Intel RealSense D435/D455 (planned)
-- **RGB Resolution**: 1920×1080 @ 30fps
+- **Model**: Intel RealSense D415 
+- **RGB Resolution**: 1920×1080 @ 90fps
 - **Depth Resolution**: 1280×720 @ 30fps  
-- **Field of View**: 87° × 58° (RGB), 91.2° × 65.5° (depth)
+- **Field of View**: ~65° × 40° (RGB), ~69.4° × 42.5° (depth)
 - **Range**: 0.3m - 10m (indoor), up to 10m+ (outdoor)
 - **Interface**: USB 3.0 to Raspberry Pi 4B
 
-**Mounting Considerations**:
-- **Forward-facing orientation** for navigation
-- **Vibration isolation** using custom 3D printed mount
-- **Cable management** to minimize interference
-- **Weight distribution** maintaining center of gravity
 
-### Camera Calibration Pipeline
-*[PLACEHOLDER: Camera calibration process images showing checkerboard patterns]*
 
-```python
-# Camera calibration workflow
-def calibrate_realsense_camera():
-    """
-    Calibrate RealSense camera for accurate depth estimation
-    Returns intrinsic and extrinsic parameters
-    """
-    # RGB camera intrinsics
-    K_rgb = np.array([[fx_rgb, 0, cx_rgb],
-                      [0, fy_rgb, cy_rgb], 
-                      [0, 0, 1]])
-    
-    # Depth camera intrinsics  
-    K_depth = np.array([[fx_d, 0, cx_d],
-                        [0, fy_d, cy_d],
-                        [0, 0, 1]])
-    
-    # RGB-Depth extrinsic transformation
-    T_rgb_depth = estimate_stereo_transform()
-    
-    return K_rgb, K_depth, T_rgb_depth
+### Intel realsense on a Raspberry Pi 4
+**Assumption:** Raspberry Pi OS 32-bit (installed via the [Raspberry Pi Imager](https://www.raspberrypi.com/software/)) is already installed and set up on the Raspberry Pi.
+#### Prerequisites
+
+- Start with updating, upgrading, and installing dependencies and tools:
 ```
+sudo apt-get update && sudo apt-get dist-upgrade
+sudo apt-get install -y automake libtool cmake libusb-1.0-0-dev libx11-dev xorg-dev libglu1-mesa-dev libssl-dev clang llvm libatlas-base-dev python3-opencv
+```
+- Expand the filesystem by selecting `Advanced Options > Expand Filesystem`, and select yes to rebooting:
+```
+sudo raspi-config
+```
+
+- (not necessary on the 8 GB Raspberry) Increase swap to 2GB by changing the file below to `CONF_SWAPSIZE=2048`:
+```
+sudo nano /etc/dphys-swapfile
+```
+- (not necessary on the 8 GB Raspberry) Apply the change: 
+```
+sudo /etc/init.d/dphys-swapfile restart swapon -s
+```
+- Clone the realsense repo and create a new `udev` rule:
+```
+cd ~
+git clone https://github.com/IntelRealSense/librealsense.git
+cd librealsense
+sudo cp config/99-realsense-libusb.rules /etc/udev/rules.d/ 
+```
+- Apply the change (needs to be run by root):
+```
+sudo su
+udevadm control --reload-rules && udevadm trigger
+exit
+```
+- Add the following lines to the end of your `.bashrc` file (some of these are first needed at later steps):
+```
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=cpp
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION_VERSION=3
+
+export PYTHONPATH=$PYTHONPATH:/usr/local/lib:/home/pi/librealsense/build/wrappers/python
+```
+
+- Apply the change:
+```
+source ~/.bashrc
+```
+#### Installation
+
+- Install `protobuf` — Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data:
+```
+cd ~
+git clone --depth=1 -b v3.10.0 https://github.com/google/protobuf.git
+cd protobuf
+./autogen.sh
+./configure
+make -j4
+sudo make install
+cd python
+export LD_LIBRARY_PATH=../src/.libs
+python3 setup.py build --cpp_implementation 
+python3 setup.py test --cpp_implementation
+sudo python3 setup.py install --cpp_implementation
+sudo ldconfig
+protoc --version # libprotoc 3.10.0
+```
+(Running the python tests might throw errors, but the installation still worked fine for me in the end.)
+
+- Install `libtbb-dev` parallelism library for C++:
+```
+cd ~
+wget https://github.com/PINTO0309/TBBonARMv7/raw/master/libtbb-dev_2018U2_armhf.deb
+sudo dpkg -i ~/libtbb-dev_2018U2_armhf.deb
+sudo ldconfig
+rm libtbb-dev_2018U2_armhf.deb
+```
+
+- Change default C/C++ compiler to clang ([#9962](https://github.com/IntelRealSense/librealsense/issues/9962))
+```
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
+```
+- Install RealSense SDK `librealsense`:
+```
+cd ~/librealsense
+mkdir  build  && cd build
+cmake .. -DBUILD_EXAMPLES=true -DCMAKE_BUILD_TYPE=Release -DFORCE_LIBUVC=true -DOTHER_LIBS="-latomic"
+make -j2
+sudo make install
+```
+- Install RealSense SDK `pyrealsense2` Python bindings for `librealsense`:
+```
+cd ~/librealsense/build
+cmake .. -DBUILD_PYTHON_BINDINGS=bool:true -DPYTHON_EXECUTABLE=$(which python3)
+make -j4
+sudo make install
+```
+
+- Change the default compiler back to gcc
+```
+unset CC
+unset CXX
+```
+#### Testing
+
+I've included an example script for using the pyrealsense2 library. Tested with a D415. 
+
+- Download the example python script from this repo
+```
+cd ~
+wget https://raw.githubusercontent.com/mathklk/realsense_raspberry_pi4/master/example.py
+chmod +x example.py
+```
+- Run the script (requires a desktop environment to show the image)
+```
+./example.py
+```
+
 
 ## SLAM Implementation
 
 ### Visual-Inertial SLAM Architecture
-*[PLACEHOLDER: SLAM system architecture diagram showing sensor fusion]*
+<p align="center">
+  <img src="assets/SLAM.png" alt="Visual base slam"><br>
+  <b>Visual base SLAM</b>
+</p>
 
 **Planned SLAM Framework**: **ORB-SLAM3** or **OpenVSLAM**
 - **Visual features**: ORB (Oriented FAST and Rotated BRIEF) descriptors
@@ -68,40 +160,7 @@ def calibrate_realsense_camera():
 - **Loop closure**: Bag-of-words based place recognition
 - **Map representation**: Sparse keypoint-based 3D map
 
-```python
-# SLAM system initialization
-class VISLAMSystem:
-    def __init__(self, camera_params, imu_params):
-        # Initialize ORB feature extractor
-        self.orb_extractor = cv2.ORB_create(nfeatures=1000)
-        
-        # Initialize map and tracking
-        self.map = Map()
-        self.tracker = Tracker(camera_params)
-        self.local_mapper = LocalMapping()
-        self.loop_closer = LoopClosing()
-        
-        # IMU preintegration
-        self.imu_preintegrator = IMUPreintegrator(imu_params)
-    
-    def process_frame(self, rgb_image, depth_image, imu_data, timestamp):
-        """Process new sensor data for SLAM"""
-        # Extract and match features
-        keypoints, descriptors = self.orb_extractor.detectAndCompute(rgb_image, None)
-        
-        # Track camera pose
-        pose = self.tracker.track_frame(keypoints, descriptors, depth_image)
-        
-        # Update map if keyframe
-        if self.tracker.is_keyframe():
-            self.local_mapper.add_keyframe(keypoints, descriptors, pose, depth_image)
-        
-        # Check for loop closure
-        if self.loop_closer.detect_loop():
-            self.loop_closer.optimize_pose_graph()
-        
-        return pose, self.map.get_point_cloud()
-```
+
 
 ### Dense Mapping with Depth Information
 *[PLACEHOLDER: 3D point cloud visualization from depth camera]*
@@ -112,31 +171,7 @@ class VISLAMSystem:
 3. **Map fusion**: Integrate new observations with existing map
 4. **Octomap representation**: Efficient 3D occupancy mapping
 
-```python
-def generate_dense_pointcloud(rgb_image, depth_image, camera_pose, K):
-    """Generate colored 3D point cloud from RGB-D data"""
-    height, width = depth_image.shape
-    points_3d = []
-    colors = []
-    
-    for v in range(height):
-        for u in range(width):
-            depth = depth_image[v, u]
-            if depth > 0:  # Valid depth
-                # Back-project to 3D
-                x = (u - K[0,2]) * depth / K[0,0]
-                y = (v - K[1,2]) * depth / K[1,1]
-                z = depth
-                
-                # Transform to world coordinates
-                point_cam = np.array([x, y, z, 1])
-                point_world = camera_pose @ point_cam
-                
-                points_3d.append(point_world[:3])
-                colors.append(rgb_image[v, u])
-    
-    return np.array(points_3d), np.array(colors)
-```
+
 
 ## Obstacle Detection & Avoidance
 
