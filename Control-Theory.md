@@ -81,17 +81,17 @@ I\dot{\boldsymbol{\nu}} + \boldsymbol{\nu} \times (I\boldsymbol{\nu}) + \boldsym
 ```math
 \dot{\boldsymbol{\nu}} = \mathbf{I}^{-1} \left(
   -\begin{bmatrix}
-    \dot{\phi} \\ \dot{\theta} \\ \dot{\psi}
+    p \\ q \\ r
   \end{bmatrix}
   \times
   \begin{bmatrix}
-    I_{xx} \dot{\phi} \\
-    I_{yy} \dot{\theta} \\
-    I_{zz} \dot{\psi}
+    I_{xx} p \\
+    I_{yy} q \\
+    I_{zz} r
   \end{bmatrix}
   - I_r
   \begin{bmatrix}
-    \dot{\phi} \\ \dot{\theta} \\ \dot{\psi}
+    p \\ q \\ r
   \end{bmatrix}
   \times
   \begin{bmatrix}
@@ -104,20 +104,20 @@ I\dot{\boldsymbol{\nu}} + \boldsymbol{\nu} \times (I\boldsymbol{\nu}) + \boldsym
 
 ```math
 \begin{bmatrix}
-\ddot{\phi} \\
-\ddot{\theta} \\
-\ddot{\psi}
+\dot{p} \\
+\dot{q} \\
+\dot{r}
 \end{bmatrix}
 =
 \begin{bmatrix}
-\frac{(I_{yy} - I_{zz})\dot{\theta} \dot{\psi}}{I_{xx}} \\
-\frac{(I_{zz} - I_{xx})\dot{\phi} \dot{\psi}}{I_{yy}} \\
-\frac{(I_{xx} - I_{yy})\dot{\phi} \dot{\theta}}{I_{zz}}
+\frac{(I_{yy} - I_{zz})q r}{I_{xx}} \\
+\frac{(I_{zz} - I_{xx})p r}{I_{yy}} \\
+\frac{(I_{xx} - I_{yy})p q}{I_{zz}}
 \end{bmatrix}
 - I_r
 \begin{bmatrix}
-\frac{\dot{\theta}}{I_{xx}} \\
--\frac{\dot{\phi}}{I_{yy}} \\
+\frac{p}{I_{xx}} \\
+-\frac{q}{I_{yy}} \\
 0
 \end{bmatrix}
 \omega_\Gamma
@@ -239,7 +239,7 @@ with state vector and control inputs:
 ```math
 \mathrm{x} = 
 \begin{bmatrix}
-x & y & z & \dot{x} & \dot{y} & \dot{z} & \phi & \theta & \psi & \dot{\phi} & \dot{\theta} & \dot{\psi}
+x & y & z & \dot{x} & \dot{y} & \dot{z} & \phi & \theta & \psi & \dot{p} & \dot{q} & \dot{r}
 \end{bmatrix}^T 
 ```
 
