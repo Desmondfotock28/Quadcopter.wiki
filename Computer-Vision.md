@@ -27,31 +27,16 @@ Our computer vision implementation aims to enable:
 
 ### Intel realsense on a Raspberry Pi 4
 **Assumption:** Raspberry Pi OS 32-bit (installed via the [Raspberry Pi Imager](https://www.raspberrypi.com/software/)) is already installed and set up on the Raspberry Pi.
+## Prerequisites
 
-
-
-```python
-# Camera calibration workflow
-def calibrate_realsense_camera():
-    """
-    Calibrate RealSense camera for accurate depth estimation
-    Returns intrinsic and extrinsic parameters
-    """
-    # RGB camera intrinsics
-    K_rgb = np.array([[fx_rgb, 0, cx_rgb],
-                      [0, fy_rgb, cy_rgb], 
-                      [0, 0, 1]])
-    
-    # Depth camera intrinsics  
-    K_depth = np.array([[fx_d, 0, cx_d],
-                        [0, fy_d, cy_d],
-                        [0, 0, 1]])
-    
-    # RGB-Depth extrinsic transformation
-    T_rgb_depth = estimate_stereo_transform()
-    
-    return K_rgb, K_depth, T_rgb_depth
+- Start with updating, upgrading, and installing dependencies and tools:
 ```
+sudo apt-get update && sudo apt-get dist-upgrade
+sudo apt-get install -y automake libtool cmake libusb-1.0-0-dev libx11-dev xorg-dev libglu1-mesa-dev libssl-dev clang llvm libatlas-base-dev python3-opencv
+```
+
+
+
 
 ## SLAM Implementation
 
