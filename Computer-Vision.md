@@ -177,7 +177,7 @@ chmod +x example.py
 
 ### Real-time Obstacle Detection
 <p align="center">
-  <img src="obstacle avoidance.png" alt="Obstacle avoidance scheme"><br>
+  <img src="obstacle_avoidance.png" alt="Obstacle avoidance scheme"><br>
   <b>Obstacle avoidance scheme</b>
 </p>
 
