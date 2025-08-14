@@ -307,7 +307,6 @@ Vision System ROS Nodes:
 - **[Hardware Setup](Hardware-Setup)** - Camera mounting and integration details
 - **[ROS Integration](ROS-Integration)** - Software architecture and communication
 - **[NMPC Implementation](NMPC-Implementation)** - Control system integration
-- **[Testing Results](Testing-Results)** - Vision system validation data
 
 ## References & Resources
 
