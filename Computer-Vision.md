@@ -69,40 +69,7 @@ def calibrate_realsense_camera():
 - **Loop closure**: Bag-of-words based place recognition
 - **Map representation**: Sparse keypoint-based 3D map
 
-```python
-# SLAM system initialization
-class VISLAMSystem:
-    def __init__(self, camera_params, imu_params):
-        # Initialize ORB feature extractor
-        self.orb_extractor = cv2.ORB_create(nfeatures=1000)
-        
-        # Initialize map and tracking
-        self.map = Map()
-        self.tracker = Tracker(camera_params)
-        self.local_mapper = LocalMapping()
-        self.loop_closer = LoopClosing()
-        
-        # IMU preintegration
-        self.imu_preintegrator = IMUPreintegrator(imu_params)
-    
-    def process_frame(self, rgb_image, depth_image, imu_data, timestamp):
-        """Process new sensor data for SLAM"""
-        # Extract and match features
-        keypoints, descriptors = self.orb_extractor.detectAndCompute(rgb_image, None)
-        
-        # Track camera pose
-        pose = self.tracker.track_frame(keypoints, descriptors, depth_image)
-        
-        # Update map if keyframe
-        if self.tracker.is_keyframe():
-            self.local_mapper.add_keyframe(keypoints, descriptors, pose, depth_image)
-        
-        # Check for loop closure
-        if self.loop_closer.detect_loop():
-            self.loop_closer.optimize_pose_graph()
-        
-        return pose, self.map.get_point_cloud()
-```
+
 
 ### Dense Mapping with Depth Information
 *[PLACEHOLDER: 3D point cloud visualization from depth camera]*
