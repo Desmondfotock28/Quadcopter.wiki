@@ -280,25 +280,7 @@ Vision System ROS Nodes:
 4. **Lighting variations**: Different illumination conditions
 
 ### Validation Metrics
-```python
-def evaluate_vision_system(ground_truth, estimated):
-    """Comprehensive vision system evaluation"""
-    metrics = {}
-    
-    # SLAM accuracy
-    metrics['pose_rmse'] = compute_pose_rmse(ground_truth.poses, estimated.poses)
-    metrics['map_accuracy'] = evaluate_map_quality(ground_truth.map, estimated.map)
-    
-    # Detection performance
-    metrics['detection_precision'] = compute_precision(ground_truth.objects, estimated.objects)
-    metrics['detection_recall'] = compute_recall(ground_truth.objects, estimated.objects)
-    
-    # Navigation success
-    metrics['path_completion'] = compute_path_completion_rate(ground_truth.path, estimated.path)
-    metrics['obstacle_collisions'] = count_collisions(estimated.trajectory, ground_truth.obstacles)
-    
-    return metrics
-```
+
 
 ## Future Development
 
