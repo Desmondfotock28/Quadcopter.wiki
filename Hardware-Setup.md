@@ -31,10 +31,6 @@ Complete assembly and configuration guide for the F450 autonomous quadcopter bui
   <b>RPi Mounting Plate(left) and Camera Mounting Plate(right)</b>
 </p>
 
-## Assembly Process
-
-TBD
-
 ## Power System
 
 ### Power Distribution
