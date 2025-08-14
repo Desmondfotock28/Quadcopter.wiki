@@ -2,7 +2,7 @@
 
 Detailed documentation of our Nonlinear Model Predictive Control implementation for autonomous quadcopter trajectory tracking.
 
-<!--- just ---> 
+<!--- NMPC algorithm overview flowchart showing the complete implementation pipeline---> 
 
 ## Implementation Overview
 
@@ -30,7 +30,8 @@ src/control/nmpc/
 ### 1. Single Shooting NMPC
 **File**: `single_shooting_nmpc.py`
 
-*[PLACEHOLDER: Single shooting diagram showing state propagation]*
+<!--- Single shooting diagram showing state propagation ---> 
+
 
 **Characteristics**:
 - **Integration approach**: Forward simulation from initial state
