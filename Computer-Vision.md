@@ -27,7 +27,7 @@ Our computer vision implementation aims to enable:
 
 ### Intel realsense on a Raspberry Pi 4
 **Assumption:** Raspberry Pi OS 32-bit (installed via the [Raspberry Pi Imager](https://www.raspberrypi.com/software/)) is already installed and set up on the Raspberry Pi.
-## Prerequisites
+#### Prerequisites
 
 - Start with updating, upgrading, and installing dependencies and tools:
 ```
