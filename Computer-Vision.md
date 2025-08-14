@@ -13,7 +13,7 @@ Our computer vision implementation aims to enable:
 ## Sensor Setup
 
 ### Intel RealSense Depth Camera Integration
-*[PLACEHOLDER: RealSense camera mounting photos showing installation on custom 3D printed plate]*
+
 
 **Sensor Specifications**:
 - **Model**: Intel RealSense D415 
@@ -23,11 +23,7 @@ Our computer vision implementation aims to enable:
 - **Range**: 0.3m - 10m (indoor), up to 10m+ (outdoor)
 - **Interface**: USB 3.0 to Raspberry Pi 4B
 
-**Mounting Considerations**:
-- **Forward-facing orientation** for navigation
-- **Vibration isolation** using custom 3D printed mount
-- **Cable management** to minimize interference
-- **Weight distribution** maintaining center of gravity
+
 
 ### Camera Calibration Pipeline
 *[PLACEHOLDER: Camera calibration process images showing checkerboard patterns]*
