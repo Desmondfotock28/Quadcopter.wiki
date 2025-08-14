@@ -176,7 +176,10 @@ chmod +x example.py
 ## Obstacle Detection & Avoidance
 
 ### Real-time Obstacle Detection
-*[PLACEHOLDER: Obstacle detection visualization showing depth-based detection]*
+<p align="center">
+  <img src="obstacle avoidance.png" alt="Obstacle avoidance scheme"><br>
+  <b>Obstacle avoidance scheme</b>
+</p>
 
 **Detection Strategy**:
 - **Depth-based detection**: Analyze depth discontinuities
@@ -184,55 +187,7 @@ chmod +x example.py
 - **Motion detection**: Track dynamic obstacles
 - **Safety zones**: Define keep-out regions around obstacles
 
-```python
-class ObstacleDetector:
-    def __init__(self, safety_distance=2.0):
-        self.safety_distance = safety_distance
-        self.obstacle_tracker = KalmanTracker()
-        
-    def detect_obstacles(self, depth_image, rgb_image):
-        """Detect obstacles from depth and RGB data"""
-        # Depth-based obstacle detection
-        obstacles_depth = self.detect_depth_obstacles(depth_image)
-        
-        # Semantic segmentation for object classification
-        obstacles_semantic = self.segment_objects(rgb_image)
-        
-        # Fuse detections
-        obstacles = self.fuse_detections(obstacles_depth, obstacles_semantic)
-        
-        # Track obstacles over time
-        tracked_obstacles = self.obstacle_tracker.update(obstacles)
-        
-        return tracked_obstacles
-    
-    def detect_depth_obstacles(self, depth_image):
-        """Detect obstacles based on depth discontinuities"""
-        # Apply depth filtering
-        depth_filtered = cv2.medianBlur(depth_image, 5)
-        
-        # Detect edges in depth image
-        depth_edges = cv2.Canny(depth_filtered.astype(np.uint8), 50, 150)
-        
-        # Find contours representing obstacles
-        contours, _ = cv2.findContours(depth_edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        
-        obstacles = []
-        for contour in contours:
-            if cv2.contourArea(contour) > 100:  # Filter small detections
-                # Extract obstacle properties
-                x, y, w, h = cv2.boundingRect(contour)
-                depth_roi = depth_filtered[y:y+h, x:x+w]
-                avg_depth = np.mean(depth_roi[depth_roi > 0])
-                
-                obstacles.append({
-                    'bbox': (x, y, w, h),
-                    'depth': avg_depth,
-                    'area': cv2.contourArea(contour)
-                })
-        
-        return obstacles
-```
+
 
 ### Path Planning Integration
 *[PLACEHOLDER: 3D path planning visualization showing obstacle avoidance]*
