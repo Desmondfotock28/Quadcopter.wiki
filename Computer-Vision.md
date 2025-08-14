@@ -229,46 +229,6 @@ def plan_obstacle_free_path(start_pose, goal_pose, obstacle_map, drone_radius=0.
 - **Tracking integration**: Associate detections across frames
 - **3D localization**: Combine 2D detection with depth information
 
-```python
-class ObjectDetectionTracker:
-    def __init__(self, model_path, confidence_threshold=0.5):
-        # Load pre-trained YOLO model
-        self.model = YOLO(model_path)
-        self.confidence_threshold = confidence_threshold
-        
-        # Initialize multi-object tracker
-        self.tracker = DeepSort()
-        
-    def detect_and_track(self, rgb_image, depth_image, camera_pose):
-        """Detect and track objects in 3D space"""
-        # Run object detection
-        detections = self.model(rgb_image)
-        
-        # Filter by confidence
-        filtered_detections = []
-        for det in detections:
-            if det.confidence > self.confidence_threshold:
-                filtered_detections.append(det)
-        
-        # Update tracker
-        tracked_objects = self.tracker.update(filtered_detections, rgb_image)
-        
-        # Convert 2D detections to 3D positions
-        objects_3d = []
-        for obj in tracked_objects:
-            bbox = obj['bbox']
-            depth_roi = self.extract_depth_roi(depth_image, bbox)
-            position_3d = self.project_to_3d(bbox, depth_roi, camera_pose)
-            
-            objects_3d.append({
-                'id': obj['track_id'],
-                'class': obj['class'],
-                'position_3d': position_3d,
-                'confidence': obj['confidence']
-            })
-        
-        return objects_3d
-```
 
 ## Software Architecture
 
