@@ -249,38 +249,6 @@ Vision System ROS Nodes:
 ### Integration with Flight Controller
 *[PLACEHOLDER: System integration diagram showing vision-control loop]*
 
-```python
-class VisionNavigationController:
-    def __init__(self):
-        # Initialize ROS subscribers
-        self.slam_sub = rospy.Subscriber('/slam/pose', PoseStamped, self.slam_callback)
-        self.obstacles_sub = rospy.Subscriber('/obstacles/point_cloud', PointCloud2, self.obstacles_callback)
-        
-        # Initialize publishers  
-        self.waypoint_pub = rospy.Publisher('/navigation/waypoints', Path, queue_size=10)
-        
-        # NMPC controller interface
-        self.nmpc_controller = NMPCController()
-        
-    def slam_callback(self, pose_msg):
-        """Process SLAM pose updates"""
-        current_pose = pose_msg.pose
-        
-        # Update NMPC with current state
-        self.nmpc_controller.update_state(current_pose)
-        
-        # Check if replanning needed
-        if self.replan_required():
-            self.plan_new_trajectory()
-    
-    def obstacles_callback(self, cloud_msg):
-        """Process obstacle point cloud"""
-        # Convert ROS point cloud to numpy
-        obstacles = self.pointcloud_to_numpy(cloud_msg)
-        
-        # Update obstacle constraints in NMPC
-        self.nmpc_controller.update_obstacles(obstacles)
-```
 
 ## Performance Requirements
 
