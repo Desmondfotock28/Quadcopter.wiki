@@ -80,31 +80,7 @@ def calibrate_realsense_camera():
 3. **Map fusion**: Integrate new observations with existing map
 4. **Octomap representation**: Efficient 3D occupancy mapping
 
-```python
-def generate_dense_pointcloud(rgb_image, depth_image, camera_pose, K):
-    """Generate colored 3D point cloud from RGB-D data"""
-    height, width = depth_image.shape
-    points_3d = []
-    colors = []
-    
-    for v in range(height):
-        for u in range(width):
-            depth = depth_image[v, u]
-            if depth > 0:  # Valid depth
-                # Back-project to 3D
-                x = (u - K[0,2]) * depth / K[0,0]
-                y = (v - K[1,2]) * depth / K[1,1]
-                z = depth
-                
-                # Transform to world coordinates
-                point_cam = np.array([x, y, z, 1])
-                point_world = camera_pose @ point_cam
-                
-                points_3d.append(point_world[:3])
-                colors.append(rgb_image[v, u])
-    
-    return np.array(points_3d), np.array(colors)
-```
+
 
 ## Obstacle Detection & Avoidance
 
