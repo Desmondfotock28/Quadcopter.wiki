@@ -163,7 +163,7 @@ chmod +x example.py
 
 
 ### Dense Mapping with Depth Information
-*[PLACEHOLDER: 3D point cloud visualization from depth camera]*
+<!--- 3D point cloud visualization from depth camera --->
 
 **Dense reconstruction pipeline**:
 1. **Keyframe selection**: Based on motion and visual overlap
@@ -190,7 +190,7 @@ chmod +x example.py
 
 
 ### Path Planning Integration
-*[PLACEHOLDER: 3D path planning visualization showing obstacle avoidance]*
+<!--- 3D path planning visualization showing obstacle avoidance --->
 
 **Avoidance Strategies**:
 - **Potential field methods**: Attractive goals, repulsive obstacles
@@ -200,7 +200,7 @@ chmod +x example.py
 
 
 ### Deep Learning Pipeline
-*[PLACEHOLDER: Object detection results showing bounding boxes and classifications]*
+<!--- Object detection results showing bounding boxes and classifications --->
 
 **Detection Framework**: **YOLOv5/YOLOv8** for real-time object detection
 - **Custom training**: Drone-specific object classes
@@ -212,7 +212,7 @@ chmod +x example.py
 ## Software Architecture
 
 ### ROS Node Structure
-*[PLACEHOLDER: ROS node graph showing computer vision nodes and topics]*
+<!--- ROS node graph showing computer vision nodes and topics --->
 
 ```
 Vision System ROS Nodes:
@@ -247,13 +247,13 @@ Vision System ROS Nodes:
 ```
 
 ### Integration with Flight Controller
-*[PLACEHOLDER: System integration diagram showing vision-control loop]*
+<!--- System integration diagram showing vision-control loop --->
 
 
 ## Performance Requirements
 
 ### Computational Targets
-*[PLACEHOLDER: Performance benchmarks showing processing times]*
+<!--- Performance benchmarks showing processing times --->
 
 | Component | Target Frequency | Max Latency | Resource Usage |
 |-----------|-----------------|-------------|----------------|
@@ -271,7 +271,7 @@ Vision System ROS Nodes:
 ## Testing & Validation
 
 ### Simulation Environment
-*[PLACEHOLDER: Gazebo simulation screenshots showing vision-based navigation]*
+<!--- Gazebo simulation screenshots showing vision-based navigation --->
 
 **Test Scenarios**:
 1. **Indoor navigation**: Structured environments with walls, furniture

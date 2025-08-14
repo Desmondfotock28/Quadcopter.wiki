@@ -45,7 +45,7 @@ src/control/nmpc/
 ### 2. Multiple Shooting NMPC  
 **File**: `multiple_shooting_nmpc.py`
 
-*[PLACEHOLDER: Multiple shooting diagram showing parallel state nodes]*
+<!--- Multiple shooting diagram showing parallel state nodes --->
 
 **Characteristics**:
 - **Variables**: Both states and controls at each time step
@@ -59,7 +59,7 @@ src/control/nmpc/
 ### 3. Active Subspace Methods
 **Files**: `active_subspace/single_shooting_active_subspace.py`, `active_subspace/multiple_shooting_active_subspace.py`
 
-*[PLACEHOLDER: Active subspace visualization showing dimension reduction]*
+<!--- Active subspace visualization showing dimension reduction --->
 
 **Concept**: Identify and exploit low-dimensional structure in the parameter space to improve optimization efficiency.
 
@@ -73,19 +73,19 @@ src/control/nmpc/
 ## Implementation Details
 
 ### Trajectory Generation
-*[PLACEHOLDER: Sample trajectory plots showing 3D paths]*
+<!--- Sample trajectory plots showing 3D paths --->
 
 We implement several reference trajectory types for testing:
 
 
 ### Cost Function Design
-*[PLACEHOLDER: Cost function component breakdown visualization]*
+<!--- Cost function component breakdown visualization --->
 
 Our cost function balances multiple objectives:
 
 
 ### Constraint Handling
-*[PLACEHOLDER: Constraint visualization showing feasible regions]*
+<!--- Constraint visualization showing feasible regions --->
 
 **State Constraints**:
 - Position bounds: Flight envelope limitations
@@ -101,24 +101,24 @@ Our cost function balances multiple objectives:
 ## Performance Analysis
 
 ### Computational Performance
-*[PLACEHOLDER: Performance comparison charts - solve times, iterations, memory usage]*
+<!--- Performance comparison charts - solve times, iterations, memory usage --->
 
 
 
 ### Tracking Performance
-*[PLACEHOLDER: Trajectory tracking results showing reference vs actual paths]*
+<!--- Trajectory tracking results showing reference vs actual paths --->
 
 **Metrics**:
 
 
 ### Optimization Convergence
-*[PLACEHOLDER: Convergence plots showing cost function evolution]*
+<!--- Convergence plots showing cost function evolution --->
 
 
 ## Testing & Validation
 
 ### Simulation Environment
-*[PLACEHOLDER: Simulation setup screenshots]*
+<!--- Simulation setup screenshots --->
 
 **Test Scenarios**:
 1. **Circular trajectory tracking**: Constant radius, varying altitude
@@ -139,7 +139,7 @@ Our cost function balances multiple objectives:
 **Challenge**: Balancing tracking performance vs. control effort
 **Solution**: Systematic weight tuning, performance metrics, sensitivity analysis
 
-*[PLACEHOLDER: Before/after tuning comparison plots]*
+<!--- Before/after tuning comparison plots --->
 
 ## Future Improvements
 
