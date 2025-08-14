@@ -19,7 +19,7 @@ Our computer vision implementation aims to enable:
 - **Model**: Intel RealSense D415 
 - **RGB Resolution**: 1920×1080 @ 90fps
 - **Depth Resolution**: 1280×720 @ 30fps  
-- **Field of View: ~65° × 40° (RGB), ~69.4° × 42.5° (depth)
+- **Field of View**: ~65° × 40° (RGB), ~69.4° × 42.5° (depth)
 - **Range**: 0.3m - 10m (indoor), up to 10m+ (outdoor)
 - **Interface**: USB 3.0 to Raspberry Pi 4B
 
