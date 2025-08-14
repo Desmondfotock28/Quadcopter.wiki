@@ -25,8 +25,8 @@ Our computer vision implementation aims to enable:
 
 
 
-### Camera Calibration Pipeline
-*[PLACEHOLDER: Camera calibration process images showing checkerboard patterns]*
+### Intel realsense on a Raspberry Pi 4
+
 
 ```python
 # Camera calibration workflow
