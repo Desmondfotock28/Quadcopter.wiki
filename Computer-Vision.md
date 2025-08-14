@@ -198,27 +198,6 @@ chmod +x example.py
 - **Dynamic window approach**: Local velocity space planning
 - **Integration with NMPC**: Constraints for obstacle avoidance
 
-```python
-def plan_obstacle_free_path(start_pose, goal_pose, obstacle_map, drone_radius=0.5):
-    """Plan collision-free path using RRT*"""
-    planner = RRTStar(
-        start=start_pose,
-        goal=goal_pose, 
-        obstacle_map=obstacle_map,
-        robot_radius=drone_radius,
-        max_iterations=1000
-    )
-    
-    # Find optimal path
-    path, cost = planner.plan()
-    
-    # Smooth path for drone dynamics
-    smooth_path = smooth_path_bspline(path)
-    
-    return smooth_path
-```
-
-## Object Detection & Tracking
 
 ### Deep Learning Pipeline
 *[PLACEHOLDER: Object detection results showing bounding boxes and classifications]*
