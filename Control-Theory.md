@@ -239,7 +239,7 @@ with state vector and control inputs:
 ```math
 \mathrm{x} = 
 \begin{bmatrix}
-x & y & z & \dot{x} & \dot{y} & \dot{z} & \phi & \theta & \psi & \dot{p} & \dot{q} & \dot{r}
+x & y & z & \dot{x} & \dot{y} & \dot{z} & \phi & \theta & \psi & p & q & r
 \end{bmatrix}^T 
 ```
 
