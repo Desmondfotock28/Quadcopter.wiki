@@ -14,16 +14,8 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - **Real-time Performance**: Optimized for embedded deployment
 - **Trajectory Tracking**: Complex 3D path following capabilities
 
-## Code Structure
 
-```
-src/control/nmpc/
-├── single_shooting_nmpc.py              # Basic single shooting implementation
-├── multiple_shooting_nmpc.py            # Advanced multiple shooting approach
-└── active_subspace/
-    ├── single_shooting_active_subspace.py    # Active subspace + single shooting
-    └── multiple_shooting_active_subspace.py  # Active subspace + multiple shooting
-```
+
 
 ## Algorithm Variants
 
