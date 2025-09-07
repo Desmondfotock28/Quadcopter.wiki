@@ -30,21 +30,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 **Key Implementation Details**:
 
 
-### 2. Multiple Shooting NMPC  
-**File**: `multiple_shooting_nmpc.py`
-
-<!--- Multiple shooting diagram showing parallel state nodes --->
-
-**Characteristics**:
-- **Variables**: Both states and controls at each time step
-- **Constraints**: Continuity constraints between shooting intervals
-- **Advantages**: Better numerical conditioning, parallelizable
-- **Disadvantages**: Higher computational cost, more variables
-
-**Key Implementation Features**:
-
-
-### 3. Active Subspace Methods
+### 2. Active Subspace Methods
 **Files**: `active_subspace/single_shooting_active_subspace.py`, `active_subspace/multiple_shooting_active_subspace.py`
 
 <!--- Active subspace visualization showing dimension reduction --->
