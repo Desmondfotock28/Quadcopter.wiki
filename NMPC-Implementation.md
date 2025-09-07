@@ -19,7 +19,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ## Algorithm Variants
 
-### 1.Feedback linearisation
+### 1. Feedback linearisation
  
 **Characteristics**:
 - **Integration approach**: Linearized input-output dynamics after feedback transformation
