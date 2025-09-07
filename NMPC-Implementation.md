@@ -32,11 +32,15 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ### 2. Active Subspace Methods
 
-**Concept**: Identify and exploit low-dimensional structure in the parameter space to improve optimization efficiency.
+**Characteristics**:
 
-**Benefits**:
-- **Reduced complexity**: Focus on most influential control directions
-- **Computational efficiency**: Fewer optimization variables
+- **Concept**: Identify and exploit low-dimensional structure in the input space to accelerate optimization
+- **Variables**: Active inputs corresponding to the most influential directions
+- **Advantages**: Reduced optimization complexity, focuses computation on the most critical control directions
+- **Disadvantages**: Possible degradation in closed-loop performance due to neglected directions
+
+
+
 
 **Implementation Approach**:
 
