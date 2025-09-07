@@ -9,7 +9,7 @@ Detailed documentation of our Nonlinear Model Predictive Control implementation 
 Our NMPC implementation focuses on **trajectory tracking** and **autonomous flight capabilities** using feedback linearisation and active subspace optimization techniques. The implementation demonstrates progression from basic single shooting to advanced optimization strategies.
 
 ### Key Features
-- **Feddback linearisation**: Different transformation approaches
+- **Feedback linearisation**: Different transformation approaches
 - **Active Subspace Optimization**: Dimension reduction for improved efficiency
 - **Real-time Performance**: Optimized for embedded deployment
 - **Trajectory Tracking**: Complex 3D path following capabilities
