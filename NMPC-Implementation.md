@@ -6,10 +6,10 @@ Detailed documentation of our Nonlinear Model Predictive Control implementation 
 
 ## Implementation Overview
 
-Our NMPC implementation focuses on **trajectory tracking** and **autonomous flight capabilities** using multiple shooting methods and active subspace optimization techniques. The implementation demonstrates progression from basic single shooting to advanced optimization strategies.
+Our NMPC implementation focuses on **trajectory tracking** and **autonomous flight capabilities** using feedback linearisation and active subspace optimization techniques. The implementation demonstrates progression from basic single shooting to advanced optimization strategies.
 
 ### Key Features
-- **Single & Multiple Shooting Methods**: Different discretization approaches
+- **Feddback linearisation**: Different transformation approaches
 - **Active Subspace Optimization**: Dimension reduction for improved efficiency
 - **Real-time Performance**: Optimized for embedded deployment
 - **Trajectory Tracking**: Complex 3D path following capabilities
@@ -19,17 +19,13 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ## Algorithm Variants
 
-### 1. Single Shooting NMPC
-**File**: `single_shooting_nmpc.py`
-
-<!--- Single shooting diagram showing state propagation ---> 
-
-
+### 1.Feedback linearisation
+ 
 **Characteristics**:
-- **Integration approach**: Forward simulation from initial state
-- **Variables**: Control inputs only (reduced dimension)
-- **Advantages**: Lower computational complexity, fewer variables
-- **Disadvantages**: Potential numerical issues with unstable dynamics
+- **Integration approach**: Linearized input-output dynamics after feedback transformation
+- **Variables**: Virtual control inputs corresponding to the linearized system
+- **Advantages**: Simplifies nonlinear dynamics, improves numerical stability, often faster convergence
+- **Disadvantages**: Requires accurate model and full state knowledge; limited by model mismatches
 
 **Key Implementation Details**:
 
