@@ -31,9 +31,6 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 
 ### 2. Active Subspace Methods
-**Files**: `active_subspace/single_shooting_active_subspace.py`, `active_subspace/multiple_shooting_active_subspace.py`
-
-<!--- Active subspace visualization showing dimension reduction --->
 
 **Concept**: Identify and exploit low-dimensional structure in the parameter space to improve optimization efficiency.
 
