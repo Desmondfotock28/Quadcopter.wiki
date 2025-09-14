@@ -142,7 +142,7 @@ Our cost function balances multiple objectives:
 - **Acados Documentation**: [Fast and embedded solvers for NMPC](https://docs.acados.org/)
 - **CasADi Framework**: [Symbolic computation for optimization](https://casadi.org/)
 - **Multiple Shooting Methods**: Bock & Plitt (1984)
-- **Active Subspace Methods**: NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees
+- **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
 
 ---
 
