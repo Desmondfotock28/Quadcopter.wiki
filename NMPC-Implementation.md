@@ -143,7 +143,7 @@ Our cost function balances multiple objectives:
 - **CasADi Framework**: [Symbolic computation for optimization](https://casadi.org/)
 - **Multiple Shooting Methods**: Bock & Plitt (1984)
 - **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
-
+- **Feedback Linearisation**:Cai, Z., Zhang, S., & Jing, X. (Year). Model Predictive Controller for Quadcopter: Trajectory Tracking Based on Feedback Linearization.
 ---
 
 *This NMPC implementation showcases advanced control techniques with focus on real-time performance and practical deployment, demonstrating both theoretical understanding and engineering implementation skills.*
