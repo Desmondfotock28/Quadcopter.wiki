@@ -112,7 +112,7 @@ z_c(t) = 0.05 \, t \\
 
 In this work, the design of the cost function is central to the performance of the NMPC controller. The cost function penalizes deviations from the reference trajectory and excessive control effort over the prediction horizon.
 
-For a prediction horizon \(t \in [t_0, t_f]\), the continuous-time cost function is defined as:
+For a prediction horizon $\(t \in [t_0, t_f]\)$, the continuous-time cost function is defined as:
 ```math
 J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top Q_f (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
 
