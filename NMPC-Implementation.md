@@ -64,7 +64,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 
 ### Trajectory Generation
-<!--- Sample trajectory plots showing 3D paths --->
+
 We implement several types of reference trajectories to evaluate the system's performance:
 
 **1. Linear trajectories**:
@@ -80,7 +80,19 @@ z_c = 1\,\mathrm{m} \\
 \end{array}
 \right.
 ```
-
+**2. Circular Trajectories**:  
+The system was also tested on trajectories that vary over time, such as a circular path. This trajectory is defined as:
+```math
+\mathbf{x}_\text{ref}^\text{circular} =
+\left\{
+\begin{array}{l}
+x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
+y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
+z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t \\
+\psi_c(t) = \psi_\text{ref} \quad \text{(constant yaw)}
+\end{array}
+\right.
+```
 
 ### Cost Function Design
 <!--- Cost function component breakdown visualization --->
