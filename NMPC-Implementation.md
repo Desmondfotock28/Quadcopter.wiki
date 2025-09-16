@@ -88,8 +88,7 @@ The system was also tested on trajectories that vary over time, such as a circul
 \begin{array}{l}
 x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
 y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
-z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t \\
-\psi_c(t) = \psi_\text{ref} \quad \text{(constant yaw)}
+z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t 
 \end{array}
 \right.
 ```
