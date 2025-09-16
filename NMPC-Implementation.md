@@ -65,8 +65,9 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ### Trajectory Generation
 <!--- Sample trajectory plots showing 3D paths --->
-
 We implement several reference trajectory types for testing:
+
+**1. Linear trajectories**:
 
 
 ### Cost Function Design
