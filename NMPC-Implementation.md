@@ -70,7 +70,6 @@ We implement several types of reference trajectories to evaluate the system's pe
 **1. Linear trajectories**:
 The first simulation tests the system's response to step inputs in all four trajectory dimensions. The setpoints for Test #1 were:  
 ```math
-\[
 \mathbf{x}_\text{ref} =
 \left\{
 \begin{array}{l}
@@ -80,7 +79,6 @@ z_c = 1\,\mathrm{m} \\
 \psi_c = 60^\circ
 \end{array}
 \right.
-\]
 ```
 
 
