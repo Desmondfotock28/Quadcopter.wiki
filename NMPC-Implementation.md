@@ -65,9 +65,14 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ### Trajectory Generation
 <!--- Sample trajectory plots showing 3D paths --->
-We implement several reference trajectory types for testing:
+We implement several types of reference trajectories to evaluate the system's performance:
 
 **1. Linear trajectories**:
+The first simulation tests the system's response to step inputs in all four trajectory dimensions. The setpoints for Test #1 were:  
+- \(x_c = 1\,\mathrm{m}\)  
+- \(y_c = 1\,\mathrm{m}\)  
+- \(z_c = 1\,\mathrm{m}\)  
+- \(\psi_c = 60^\circ\)
 
 
 ### Cost Function Design
