@@ -93,6 +93,7 @@ z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t
 \right.
 ```
 **3. Circular Trajectories type 2**: 
+
 The system is additionally tested on circular trajectories with a **time-varying yaw angle**. This allows evaluating the controller’s ability to track both position and orientation over time. The trajectory is defined as:
 
 ```math
