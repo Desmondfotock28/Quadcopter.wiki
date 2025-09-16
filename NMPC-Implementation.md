@@ -69,10 +69,7 @@ We implement several types of reference trajectories to evaluate the system's pe
 
 **1. Linear trajectories**:
 The first simulation tests the system's response to step inputs in all four trajectory dimensions. The setpoints for Test #1 were:  
-- $x_c = 1m $ 
-- $y_c = 1m $  
-- $z_c = 1m $  
-- $psi_c = 60^\circ\$
+- $x_c = 1m $  , $y_c = 1m $   ,  $z_c = 1m $   ${/psi}_c = 60^\circ\$
 
 
 ### Cost Function Design
