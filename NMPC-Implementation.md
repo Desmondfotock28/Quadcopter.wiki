@@ -92,7 +92,19 @@ z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t
 \end{array}
 \right.
 ```
-**2. Circular Trajectories with time varying yaw**: 
+**3. Circular Trajectories type 2**: 
+The system is additionally tested on circular trajectories with a **time-varying yaw angle**. This allows evaluating the controller’s ability to track both position and orientation over time. The trajectory is defined as:
+
+```math
+\mathbf{x}_\text{ref}^\text{circular2} =
+\begin{cases}
+x_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t - \frac{\pi}{2}\right) \\
+y_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t \right) \\
+z_c(t) = 0.05 \, t \\
+\psi_c(t) = 50 \, t
+\end{cases}
+```
+
 ### Cost Function Design
 <!--- Cost function component breakdown visualization --->
 
