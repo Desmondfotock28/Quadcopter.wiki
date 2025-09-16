@@ -28,6 +28,11 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - **Disadvantages**: Computationally expensive, requires efficient solvers and good initial guesses for real-time feasibility
 
 **Key Implementation Details**:
+- Employs direct multiple shooting for discretization of the nonlinear dynamics  
+- Solves the resulting nonlinear program using Sequential Quadratic Programming (SQP) as implemented in acados  
+- Leverages warm-starting of states, controls, and multipliers to accelerate convergence  
+- Relies on efficient linear algebra routines for real-time feasibility on embedded hardware
+
 
 ### 2. Feedback linearisation
  
@@ -38,7 +43,9 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - **Disadvantages**: Requires accurate model and full state knowledge; limited by model mismatches
 
 **Key Implementation Details**:
-
+- Transforms the nonlinear system dynamics into an equivalent linear input–output model via feedback  
+- Designs a virtual control law in the linearized space   
+- Maps the virtual control inputs back to the original nonlinear inputs through the inverse transformation  
 
 ### 3. Active Subspace Methods
 
@@ -49,13 +56,12 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - **Advantages**: Reduced optimization complexity, focuses computation on the most critical control directions
 - **Disadvantages**: Possible degradation in closed-loop performance due to neglected directions
 
+**Key Implementation Details**:
+- Performs sensitivity analysis or gradient-based decomposition to identify the most influential directions in the input space  
+- Projects the high-dimensional control inputs onto a lower-dimensional active subspace for optimization  
+- Solves the reduced-dimension optimal control problem, then maps the solution back to the full input space
+- Requires periodic update of the inactive subspace (use the concept of warm-starting) for each MPC loop   
 
-
-
-**Implementation Approach**:
-
-
-## Implementation Details
 
 ### Trajectory Generation
 <!--- Sample trajectory plots showing 3D paths --->
