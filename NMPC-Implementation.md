@@ -92,7 +92,7 @@ z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t
 \end{array}
 \right.
 ```
-
+**2. Circular Trajectories with time varying yaw**: 
 ### Cost Function Design
 <!--- Cost function component breakdown visualization --->
 
