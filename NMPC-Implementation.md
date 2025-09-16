@@ -118,6 +118,11 @@ J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (
 
 ```
 where:
+- $x(t)$ is the system state vector
+- $u(t)$ is the control input vector
+- $x_ref(t) and u_ref(t)$ are the reference state and input trajectories
+- $ Q $ and $ R $ are weighting matrices for state and input tracking
+- $ Q_f $ is the terminal state weight matrix at the end of the horizon
 
 ### Constraint Handling
 <!--- Constraint visualization showing feasible regions --->
