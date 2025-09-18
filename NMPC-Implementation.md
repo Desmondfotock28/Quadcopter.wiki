@@ -129,6 +129,7 @@ where:
 
 **State Constraints**:
 - No state constraints
+
 **Control Constraints**:
 - Motor voltage limits: Maximum and minimum voltage applied to each motor
 
