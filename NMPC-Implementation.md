@@ -132,7 +132,9 @@ where:
 
 **Control Constraints**:
 - Motor voltage limits: Maximum and minimum voltage applied to each motor
-
+```math
+0.5 V ≤ u_i ≤ 11 V, i = 1, 2, 3, 4
+```
 
 
 
