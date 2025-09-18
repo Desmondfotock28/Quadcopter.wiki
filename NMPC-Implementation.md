@@ -128,13 +128,10 @@ where:
 <!--- Constraint visualization showing feasible regions --->
 
 **State Constraints**:
-- Position bounds: Flight envelope limitations
-- Velocity limits: Safety and actuator constraints  
-- Attitude limits: Prevent aggressive maneuvers
-
+- No state constraints
 **Control Constraints**:
-- Thrust limits: Motor saturation bounds
-- Rate limits: Actuator bandwidth limitations
+- Motor voltage limits: Maximum and minimum voltage applied to each motor
+
 
 
 
