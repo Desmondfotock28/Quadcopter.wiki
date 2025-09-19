@@ -161,7 +161,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
   Continuous dynamics are feedback-linearized into an approximate linear form before applying MPC. [[Reference]](#references--resources)  
 
 - **NMPC (Active Subspace):**  
-  Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees. [[Reference](#references--resources)    
+  Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees. [[Reference]](#references--resources)    
 
  ### Parameters for MPC Variants
 
@@ -173,6 +173,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 
 ## Performance Analysis
+
+*Note:  Performance analysis is reported for a single representative trajectory (Trajectory #2).  
+Solve time, iterations, and memory usage are largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories.*
 
 ### Computational Performance
 
