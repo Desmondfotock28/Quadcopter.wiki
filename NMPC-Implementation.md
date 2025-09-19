@@ -167,8 +167,6 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ## Parameters of MPC
 
-## Parameters of MPC
-
 | MPC Variant                  | Control Horizon (N) | Sampling Time (Ts) | Weights (Q, R, S)                                                                                          
 |------------------------------|---------------------|--------------------|------------------------------------------------------------------------------
 | NMPC (Multiple Shooting)     | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1*diag(1,1,1,1), S = 40*I                                 
