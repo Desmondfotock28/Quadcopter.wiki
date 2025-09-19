@@ -169,9 +169,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 | Scheme                       | Avg. Solve Time | Iterations | Memory Usage |
 |------------------------------|-----------------|------------|--------------|
-| NMPC (Multiple Shooting)     | ...             | ...        | ...          |
-| MPC (Feedback Linearisation) | ...             | ...        | ...          |
-| NMPC (Active Subspace)       | ...             | ...        | ...          |
+| MS-NMPC                      | ...             | ...        | ...          |
+| FL-NMPC                      | ...             | ...        | ...          |
+| AS-NMPC                      | ...             | ...        | ...          |
 
 
 
@@ -182,9 +182,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 | Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
 |-------------------------------|--------|---------------|-----------------|-----------------------|
-| NMPC (Multiple Shooting)      | ...    | ...           | ...             | ...                   |
-| MPC (Feedback Linearisation)  | ...    | ...           | ...             | ...                   |
-| NMPC (Active Subspace)        | ...    | ...           | ...             | ...                   |
+| MS-NMPC                       | ...    | ...           | ...             | ...                   |
+| FL-NMPC                       | ...    | ...           | ...             | ...                   |
+| AS-NMPC                       | ...    | ...           | ...             | ...                   |
 
 
 
