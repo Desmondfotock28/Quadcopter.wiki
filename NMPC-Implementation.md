@@ -151,6 +151,18 @@ We consider the general **finite-horizon continuous-time optimal control problem
 - $f(\cdot)$ describes the system dynamics,
 - $J(x(t), u(t))$ is the cost functional (tracking error + control effort),
 - $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets.
+
+### MPC Variants
+
+- **NMPC (Multiple Shooting):**  
+  Continuous nonlinear dynamics discretized via multiple shooting.  
+
+- **MPC (Feedback Linearisation):**  
+  Continuous dynamics are feedback-linearized into an approximate linear form before applying MPC.  
+
+- **NMPC (Active Subspace):**  
+  Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees.  
+
 ## Performance Analysis
 
 ### Computational Performance
