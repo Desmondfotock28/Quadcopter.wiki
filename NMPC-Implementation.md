@@ -114,7 +114,7 @@ In this work, the design of the cost function is central to the performance of t
 
 For a prediction horizon $\(t \in [t_0, t_f]\)$, the continuous-time cost function is defined as:
 ```math
-J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top Q_f (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
+J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top S (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
 
 ```
 where:
@@ -122,7 +122,7 @@ where:
 - $u(t)$ is the control input vector
 - $x_{ref}(t)$ and $u_{ref}(t)$ are the reference state and input trajectories
 - $Q$ and $R$ are weighting matrices for state and input tracking
-- $Q_f$ is the terminal state weight matrix at the end of the horizon
+- $S$ is the terminal state weight matrix at the end of the horizon
 
 ### Constraint Handling
 
