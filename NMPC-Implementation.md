@@ -174,8 +174,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ## Performance Analysis
 
-*Note:  Performance analysis is reported for a single representative trajectory (Trajectory #2).  
-Solve time, iterations, and memory usage are largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories.*
+*Note:  Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage are largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories.*
 
 ### Computational Performance
 
