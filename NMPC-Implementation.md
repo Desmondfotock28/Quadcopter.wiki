@@ -136,7 +136,7 @@ where:
 ```
 ### Problem Formulation
 
-We consider the general **finite-horizon optimal control problem (OCP)** underlying Model Predictive Control (MPC):
+We consider the general **finite-horizon continuous-time optimal control problem (OCP)** underlying Model Predictive Control (MPC):
 ```math
 \begin{aligned}
 \min_{u(\cdot)} \quad & J(x(t), u(t)) \\[6pt]
