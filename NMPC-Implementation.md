@@ -125,7 +125,6 @@ where:
 - $Q_f$ is the terminal state weight matrix at the end of the horizon
 
 ### Constraint Handling
-<!--- Constraint visualization showing feasible regions --->
 
 **State Constraints**:
 - No state constraints
@@ -135,6 +134,7 @@ where:
 ```math
 0.5 V ≤ u_i ≤ 11 V, i = 1, 2, 3, 4
 ```
+### Problem Formualtion
 
 ## Performance Analysis
 
