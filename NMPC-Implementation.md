@@ -139,12 +139,12 @@ where:
 We consider the general **finite-horizon optimal control problem (OCP)** underlying Model Predictive Control (MPC):
 ```math
 \begin{aligned}
-\min_{\{u_k\}_{k=0}^{N-1}} \quad & J(x_k, u_k) \\[6pt]
+\min_{u(\cdot)} \quad & J(x(t), u(t)) \\[6pt]
 \text{s.t.} \quad 
-& x_{k+1} = f(x_k, u_k), \quad k = 0, \dots, N-1 \\[6pt]
-& u_k \in \mathcal{U}, \quad k = 0, \dots, N-1 \\[6pt]
-& x_k \in \mathcal{X}, \quad k = 0, \dots, N \\[6pt]
-& x_0 \; \text{given}
+& \dot{x}(t) = f(x(t), u(t)), \quad t \in [0, T] \\[6pt]
+& u(t) \in \mathcal{U}, \quad t \in [0, T] \\[6pt]
+& x(t) \in \mathcal{X}, \quad t \in [0, T] \\[6pt]
+& x(0) = x_0
 \end{aligned}
 
 ```
