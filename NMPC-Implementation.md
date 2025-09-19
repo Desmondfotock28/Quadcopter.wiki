@@ -154,19 +154,14 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ### MPC Variants
 
-## MPC Variants
-
 - **NMPC (Multiple Shooting):**  
-  Continuous nonlinear dynamics discretized via multiple shooting.  
-  [[Reference]](#references--resources)  
+  Continuous nonlinear dynamics discretized via multiple shooting.[[Reference]](#references--resources)  
 
 - **MPC (Feedback Linearisation):**  
-  Continuous dynamics are feedback-linearized into an approximate linear form before applying MPC.  
-  [[Reference]](#references--resources)  
+  Continuous dynamics are feedback-linearized into an approximate linear form before applying MPC. [[Reference]](#references--resources)  
 
 - **NMPC (Active Subspace):**  
-  Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees.  
-  [[Reference]](#references--resources)    
+  Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees. [[Reference](#references--resources)    
 
 ## Performance Analysis
 
