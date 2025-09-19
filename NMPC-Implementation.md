@@ -163,6 +163,21 @@ We consider the general **finite-horizon continuous-time optimal control problem
 - **NMPC (Active Subspace):**  
   Dimensionality of the continuous OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees. [[Reference](#references--resources)    
 
+ ### Parameters for MPC Variants
+
+## Parameters of MPC
+
+## Parameters of MPC
+
+| MPC Variant                  | Control Horizon (N) | Sampling Time (Ts) | Weights (Q, R, S)                                                                                          
+|------------------------------|---------------------|--------------------|------------------------------------------------------------------------------
+| NMPC (Multiple Shooting)     | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1*diag(1,1,1,1), S = 40*I                                 
+| MPC (Feedback Linearisation) | 10                  | 0.1 s             | Q = diag(10,2,2,2,10,2,2,2,10,2,2,2,10,10), R = diag(1,1,1,1), S = 10*Q 
+| NMPC (Active Subspace)       | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01*diag(1,1,1,1), S = 40*I                                    
+
+
+
+
 ## Performance Analysis
 
 ### Computational Performance
