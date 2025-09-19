@@ -17,9 +17,9 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 
 
-## Algorithm Algorithm Variants
+## Algorithm  Variants
 
-### 1. Nonlinear Model Predictive Control (NMPC)
+### 1. Nonlinear Model Predictive Control Multiple Shooting (MS-NMPC) [[Reference]](#references--resources) 
 
 **Characteristics**:
 - **Concept**: Solves an optimal control problem online over a finite horizon using the full nonlinear system dynamics
@@ -34,7 +34,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - Relies on efficient linear algebra routines for real-time feasibility on embedded hardware
 
 
-### 2. Feedback linearisation
+### 2. Feedback linearise Model Predictive Control (FL-MPC) [[Reference]](#references--resources) 
  
 **Characteristics**:
 - **Integration approach**: Linearized input-output dynamics after feedback transformation
@@ -47,7 +47,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - Designs a virtual control law in the linearized space   
 - Maps the virtual control inputs back to the original nonlinear inputs through the inverse transformation  
 
-### 3. Active Subspace Methods
+### 3. NMPC in Active Subspace (AS-NMPC) [[Reference]](#references--resources) 
 
 **Characteristics**:
 
@@ -152,24 +152,13 @@ We consider the general **finite-horizon continuous-time optimal control problem
 - $J(x(t), u(t))$ is the cost functional (tracking error + control effort),
 - $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets.
 
-### MPC Variants
-
-- **NMPC (Multiple Shooting):**  
-  Nonlinear dynamics discretized via multiple shooting.[[Reference]](#references--resources)  
-
-- **MPC (Feedback Linearisation):**  
-  Nonlinear dynamics are feedback-linearized into an approximate linear form before applying MPC. [[Reference]](#references--resources)  
-
-- **NMPC (Active Subspace):**  
-  Dimensionality of the  OCP is reduced by projecting inputs into an active subspace while preserving feasibility guarantees. [[Reference]](#references--resources)    
-
  ### Parameters for MPC Algorithm Variants
 
 | MPC Variant                  | Control Horizon (N) | Sampling Time (Ts) | Weights (Q, R, S)                                                                                          
 |------------------------------|---------------------|--------------------|------------------------------------------------------------------------------
-| NMPC (Multiple Shooting)     | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1diag(1,1,1,1), S = 40I                                 
-| MPC (Feedback Linearisation) | 10                  | 0.1 s             | Q = diag(10,2,2,2,10,2,2,2,10,2,2,2,10,10), R = diag(1,1,1,1), S = 10Q 
-| NMPC (Active Subspace)       | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01diag(1,1,1,1), S = 40I                                    
+| MS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1diag(1,1,1,1), S = 40I                                 
+| FL-MPC                       | 10                  | 0.1 s             | Q = diag(10,2,2,2,10,2,2,2,10,2,2,2,10,10), R = diag(1,1,1,1), S = 10Q 
+| AS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01diag(1,1,1,1), S = 40I                                    
 
 
 ## Performance Analysis
