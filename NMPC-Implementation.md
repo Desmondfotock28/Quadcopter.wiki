@@ -136,12 +136,15 @@ where:
 0.5 V ≤ u_i ≤ 11 V, i = 1, 2, 3, 4
 ```
 
-
-
 ## Performance Analysis
 
 ### Computational Performance
-<!--- Performance comparison charts - solve times, iterations, memory usage --->
+
+| Scheme                       | Avg. Solve Time | Iterations | Memory Usage |
+|------------------------------|-----------------|------------|--------------|
+| NMPC (Multiple Shooting)     | ...             | ...        | ...          |
+| MPC (Feedback Linearisation) | ...             | ...        | ...          |
+| NMPC (Active Subspace)       | ...             | ...        | ...          |
 
 
 
@@ -150,9 +153,21 @@ where:
 
 **Metrics**:
 
+| Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
+|-------------------------------|--------|---------------|-----------------|-----------------------|
+| NMPC (Multiple Shooting)      | ...    | ...           | ...             | ...                   |
+| MPC (Feedback Linearisation)  | ...    | ...           | ...             | ...                   |
+| NMPC (Active Subspace)        | ...    | ...           | ...             | ...                   |
+
+
 
 ### Optimization Convergence
 <!--- Convergence plots showing cost function evolution --->
+
+- Convergence behavior per scheme:
+  - NMPC (Multiple Shooting): ...
+  - MPC (Feedback Linearisation): ...
+  - NMPC (Active Subspace): .
 
 
 ## Testing & Validation
