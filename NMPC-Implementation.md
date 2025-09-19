@@ -134,7 +134,7 @@ where:
 ```math
 0.5 V ≤ u_i ≤ 11 V, i = 1, 2, 3, 4
 ```
-### Problem Formualtion
+### Problem Formulation
 
 ## Performance Analysis
 
