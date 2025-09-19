@@ -148,6 +148,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 \end{aligned}
 
 ```
+- $\(f(\cdot)\)$ describes the system dynamics,
+- $\(J(x(t), u(t))\)$ is the cost functional (tracking error + control effort),
+- $\(\mathcal{U}\)$ and $\(\mathcal{X}\)$ denote admissible input and state sets.
 ## Performance Analysis
 
 ### Computational Performance
