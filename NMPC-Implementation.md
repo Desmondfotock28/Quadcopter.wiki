@@ -174,7 +174,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ## Performance Analysis
 
-*Note:  Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage are largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories.*
+*Note:  Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage are largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained by running the acados-generated C-code on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM*.  
 
 ### Computational Performance
 
