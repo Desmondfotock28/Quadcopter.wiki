@@ -167,12 +167,11 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ### Computational Performance
 
-| Scheme                       | Avg. Solve Time | Iterations | Memory Usage |
-|------------------------------|-----------------|------------|--------------|
-| MS-NMPC                      | ...             | ...        | ...          |
-| FL-NMPC                      | ...             | ...        | ...          |
-| AS-NMPC                      | ...             | ...        | ...          |
-
+| Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
+|----------|--------|----------------|------------|--------------|
+| MS-NMPC  | ...    | ...            | ...        | ...          |
+| FL-NMPC  | ...    | ...            | ...        | ...          |
+| AS-NMPC  | ...    | ...            | ...        | ...          |
 
 
 ### Tracking Performance
