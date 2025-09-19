@@ -17,7 +17,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 
 
-## Algorithm Variants
+## Algorithm Algorithm Variants
 
 ### 1. Nonlinear Model Predictive Control (NMPC)
 
