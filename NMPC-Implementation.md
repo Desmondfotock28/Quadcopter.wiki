@@ -169,7 +169,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | ...    | ...            | ...        | ...          |
+| MS-NMPC  | PARTIAL_CONDENSING_HPIPM    | ...            | ...        | ...          |
 | FL-NMPC  | ...    | ...            | ...        | ...          |
 | AS-NMPC  | ...    | ...            | ...        | ...          |
 
