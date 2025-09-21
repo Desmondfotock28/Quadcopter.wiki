@@ -179,15 +179,15 @@ We consider the general **finite-horizon continuous-time optimal control problem
   Where : 
          $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
 
-#### 1. MS-NMPC and FL-MPC Tracking Controllers  
-  **The quadrotor tracking**: 
+#### MS-NMPC and FL-MPC Tracking Controllers  
+  **1. The quadrotor tracking**: 
 <p align="center">
   <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
   <b> Simulation No.1: MS-NMPC Closed-loop position trajectories with constant wind
 disturbance in 3D space.</b>
 </p>
 
- **Position tracking**: 
+ **2. Position tracking**: 
 <p align="center">
   <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
   <b> Simulation No.1: MS-NMPC Closed-loop position trajectories with constant wind
