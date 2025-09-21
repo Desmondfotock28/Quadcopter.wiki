@@ -47,7 +47,8 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - Designs a virtual control law in the linearized space   
 - Maps the virtual control inputs back to the original nonlinear inputs through the inverse transformation  
 
-### 3. NMPC in Active Subspace (AS-NMPC) [[Reference]](#references--resources) 
+### 3. NMPC in Active Subspace (AS-NMPC) 
+     For detail theory see [[Reference]](#references--resources) 
 
 **Characteristics**:
 
