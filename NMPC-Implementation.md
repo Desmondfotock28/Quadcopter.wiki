@@ -179,7 +179,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
   Where : 
          $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
 
-#### 1. MS-NMPC and FL-MPC Tracking Controller  
+#### 1. MS-NMPC and FL-MPC Tracking Controllers  
   **The quadrotor tracking**: 
 <p align="center">
   <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
