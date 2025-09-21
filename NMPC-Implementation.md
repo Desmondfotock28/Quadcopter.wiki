@@ -187,7 +187,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 disturbance in 3D space.</b>
 </p>
 
-
+ **Position tracking **: 
 **Metrics**:
 
 | Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
