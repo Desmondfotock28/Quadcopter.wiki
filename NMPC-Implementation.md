@@ -179,7 +179,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
   Where : 
          $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
 
-#### MS-NMPC Tracking Controller 
+#### 1. MS-NMPC Tracking Controller 
 <p align="center">
   <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories"><br>
   <b> Simulation No.1: MS-NMPC Closed-loop position trajectories with constant wind
