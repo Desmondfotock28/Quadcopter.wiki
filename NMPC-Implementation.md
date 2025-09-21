@@ -141,16 +141,17 @@ We consider the general **finite-horizon continuous-time optimal control problem
 \begin{aligned}
 \min_{u(\cdot)} \quad & J(x(t), u(t)) \\[6pt]
 \text{s.t.} \quad 
-& \dot{x}(t) = f(x(t), u(t)), \quad t \in [0, T] \\[6pt]
+& \dot{x}(t) = f(x(t), u(t)) + d(t), \quad t \in [0, T] \\[6pt]
 & u(t) \in \mathcal{U}, \quad t \in [0, T] \\[6pt]
 & x(t) \in \mathcal{X}, \quad t \in [0, T] \\[6pt]
+& d(t) \in \mathcal{D}, \quad t \in [0, T] \\[6pt]
 & x(0) = x_0
 \end{aligned}
-
 ```
 - $f(\cdot)$ describes the system dynamics,
 - $J(x(t), u(t))$ is the cost functional (tracking error + control effort),
-- $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets.
+- $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets,
+- $d(t)$ additive disturbance to the system.
 
  ### Parameters for MPC Algorithm Variants
 
