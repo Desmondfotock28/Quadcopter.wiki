@@ -182,7 +182,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 #### 1. MS-NMPC Tracking Controller 
   **The quadrotor tracking**: 
 <p align="center">
-  <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories"><br>
+  <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
   <b> Simulation No.1: MS-NMPC Closed-loop position trajectories with constant wind
 disturbance in 3D space.</b>
 </p>
