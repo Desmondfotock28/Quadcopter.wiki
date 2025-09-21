@@ -179,8 +179,18 @@ We consider the general **finite-horizon continuous-time optimal control problem
 <!--- Trajectory tracking results showing reference vs actual paths --->
 
 <p align="center">
-  <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories"><br>
-  <b> Closed_loop tracking</b>
+  <table>
+    <tr>
+      <td align="center">
+        <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="400"/><br>
+        <b>Simulation No.1: Closed-loop position trajectories with constant wind disturbance in 3D space.</b>
+      </td>
+      <td align="center">
+        <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories 2" width="400"/><br>
+        <b>Simulation No.2: Closed-loop position trajectories with varying disturbance.</b>
+      </td>
+    </tr>
+  </table>
 </p>
 
 
