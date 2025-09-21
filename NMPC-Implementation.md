@@ -169,8 +169,8 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | SQP    | ...            | ...        | ...          |
-| FL-MPC  |  SQP     | ...            | ...        | ...          |
+| MS-NMPC  | SQP    | 10ms            | 400        | ~5MB          |
+| FL-MPC  |  SQP     | 1.85ms            | 400        | ~5MB          |
 | AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
