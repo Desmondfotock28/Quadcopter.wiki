@@ -264,9 +264,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 - **Acados Documentation**: [Fast and embedded solvers for NMPC](https://docs.acados.org/)
 - **CasADi Framework**: [Symbolic computation for optimization](https://casadi.org/)
-- **Multiple Shooting Methods**: Bock & Plitt (1984)[1]
-- **Feedback Linearisation**: Cai, Z., Zhang, S., & Jing, X. (2021). Model Predictive Controller for Quadcopter: Trajectory Tracking Based on Feedback Linearization[2].
-- **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees[3].
+- **Multiple Shooting Methods**: Bock & Plitt (1984).
+- **Feedback Linearisation**: Cai, Z., Zhang, S., & Jing, X. (2021). Model Predictive Controller for Quadcopter: Trajectory Tracking Based on Feedback Linearization.
+- **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
 - **Master Thesis**: Fomelack, D. F. (2024). Dimensionality Reduction in Reinforcement Learning. [See Master Thesis](https://github.com/Desmondfotock28/Quadcopter/blob/main/documents/DesmondFotock_master_thesis.pdf)
 
 ---
