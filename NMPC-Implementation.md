@@ -19,7 +19,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ## Algorithm  Variants
 
-### 1. Nonlinear Model Predictive Control Multiple Shooting (MS-NMPC) [[Reference]](#references--resources) 
+### 1. Nonlinear Model Predictive Control Multiple Shooting (MS-NMPC) <sup>[[1]](#references--resources)</sup>  
 
 **Characteristics**:
 - **Concept**: Solves an optimal control problem online over a finite horizon using the full nonlinear system dynamics
@@ -34,7 +34,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - Relies on efficient linear algebra routines for real-time feasibility on embedded hardware
 
 
-### 2. Feedback linearise Model Predictive Control (FL-MPC) [[Reference]](#references--resources) 
+### 2. Feedback linearise Model Predictive Control (FL-MPC)<sup>[[2]](#references--resources)</sup> 
  
 **Characteristics**:
 - **Integration approach**: Linearized input-output dynamics after feedback transformation
@@ -47,7 +47,7 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 - Designs a virtual control law in the linearized space   
 - Maps the virtual control inputs back to the original nonlinear inputs through the inverse transformation  
 
-### 3. NMPC in Active Subspace (AS-NMPC)<sup>[[Reference]](#references--resources)</sup>
+### 3. NMPC in Active Subspace (AS-NMPC)<sup>[[3]](#references--resources)</sup>
 
 **Characteristics**:
 
