@@ -177,6 +177,12 @@ We consider the general **finite-horizon continuous-time optimal control problem
 ### Tracking Performance
 <!--- Trajectory tracking results showing reference vs actual paths --->
 
+<p align="center">
+  <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories"><br>
+  <b> Closed_loop tracking</b>
+</p>
+
+
 **Metrics**:
 
 | Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
