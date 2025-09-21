@@ -175,25 +175,13 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
-### Tracking Performance
-<!--- Trajectory tracking results showing reference vs actual paths --->
-
+### Tracking Performance with constant wind disturbance 
+ 
 <p align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="200%"/><br>
-        <b>Simulation No.1: Closed-loop position trajectories with constant wind disturbance in 3D space.</b>
-      </td>
-      <td align="center">
-        <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories 2" width="200%"/><br>
-        <b>Simulation No.2: Closed-loop position trajectories with varying disturbance.</b>
-      </td>
-    </tr>
-  </table>
+  <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories"><br>
+  <b> Simulation No.1: MS-NMPC Closed-loop position trajectories with constant wind
+disturbance in 3D space.</b>
 </p>
-
-
 
 
 **Metrics**:
