@@ -190,7 +190,7 @@ disturbance in 3D space.</b>
  **2. Position tracking**: 
 <p align="center">
   <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.1: MS-NMPC closed-loop position trajectories with constant wind
+  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories with constant wind
 disturbance.</b>
 </p>
 
