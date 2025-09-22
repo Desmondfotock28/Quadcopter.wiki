@@ -196,11 +196,11 @@ disturbance.</b>
 
 **Metrics**:
 
-| Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
-|-------------------------------|--------|---------------|-----------------|-----------------------|
-| MS-NMPC                       | ...    | ...           | ...             | ...                   |
-| FL-MPC                       | ...    | ...           | ...             | ...                   |
-| AS-NMPC                       | ...    | ...           | ...             | ...                   |
+| Scheme                        | RMSE   | Max Deviation |  Constraint Violations|
+|-------------------------------|--------|---------------|-----------------------|
+| MS-NMPC                       | ...    | ...           | ...                   |
+| FL-MPC                        | ...    | ...            | ...                    |
+| AS-NMPC                       | ...    | ...           | ...                      |
 
 
 
