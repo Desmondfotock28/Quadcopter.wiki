@@ -195,11 +195,23 @@ disturbance.</b>
 </p>
 
 ### Metrics:
+ **1. RMSE **: 
+```math
+\text{RMSE} \;=\; \sqrt{\frac{1}{N} \sum_{i=1}^{N} 
+\Big[ (x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2 \Big]}
+```
+ **2. Normalized Maximum Deviation **: 
+```math
+\text{MaxDev}[\%] \;=\; 
+\frac{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}
+     {\max\limits_{i} \sqrt{(x_i^{\text{ref}})^2 + (y_i^{\text{ref}})^2 + (z_i^{\text{ref}})^2}}
+     \times 100
+```
 
 | Scheme                        | RMSE   | Max Deviation |  Constraint Violations|
 |-------------------------------|--------|---------------|-----------------------|
-| MS-NMPC                       | ...    | ...           | ...                   |
-| FL-MPC                        | ...    | ...            | ...                    |
+| MS-NMPC                       | 0.139    | 0.43%           | ...                   |
+| FL-MPC                        | 0.238    | 2.43%           | ...                    |
 | AS-NMPC                       | ...    | ...           | ...                      |
 
 
