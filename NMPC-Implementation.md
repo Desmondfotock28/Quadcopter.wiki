@@ -194,7 +194,7 @@ disturbance in 3D space.</b>
 disturbance.</b>
 </p>
 
-**Metrics**:
+### Metrics:
 
 | Scheme                        | RMSE   | Max Deviation |  Constraint Violations|
 |-------------------------------|--------|---------------|-----------------------|
