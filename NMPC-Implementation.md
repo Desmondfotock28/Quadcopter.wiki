@@ -208,10 +208,10 @@ disturbance.</b>
      \times 100
 ```
 
-| Scheme                        | RMSE   | Max Deviation |  Constraint Violations|
+| Scheme                        | RMSE   | Max Deviation[%] |  Constraint Violations|
 |-------------------------------|--------|---------------|-----------------------|
-| MS-NMPC                       | 0.139    | 0.43%           | ...                   |
-| FL-MPC                        | 0.238    | 2.43%           | ...                    |
+| MS-NMPC                       | 0.139    | 0.43           | ...                   |
+| FL-MPC                        | 0.238    | 2.43           | ...                    |
 | AS-NMPC                       | ...    | ...           | ...                      |
 
 
