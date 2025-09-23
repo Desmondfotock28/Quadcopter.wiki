@@ -174,8 +174,8 @@ Where :
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | SQP    | 14ms            | 400        | ~5MB          |
-| FL-MPC  |  SQP     | 0.4ms            | 400        | ~5MB          |
+| MS-NMPC  | SQP    | 18.8ms            | 400        | ~5MB          |
+| FL-MPC  |  SQP     | 0.48ms            | 400        | ~5MB          |
 | AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
