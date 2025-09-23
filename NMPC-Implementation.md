@@ -166,18 +166,21 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 *Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code, while AS-NMPC results were obtained using a standalone custom C++ code with CasADi.*  
 
-### Computational Performance
+### Computational Performance with constant wind disturbance 
+
+Where : 
+         $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
+
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | SQP    | 10ms            | 400        | ~5MB          |
-| FL-MPC  |  SQP     | 1.85ms            | 400        | ~5MB          |
+| MS-NMPC  | SQP    | 14ms            | 400        | ~5MB          |
+| FL-MPC  |  SQP     | 0.4ms            | 400        | ~5MB          |
 | AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
 ### Tracking Performance with constant wind disturbance 
-  Where : 
-         $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
+  
 
 #### MS-NMPC and FL-MPC Tracking Controllers  
   **1. The quadrotor tracking**: 
