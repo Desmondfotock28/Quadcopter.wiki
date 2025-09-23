@@ -166,18 +166,21 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 *Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code, while AS-NMPC results were obtained using a standalone custom C++ code with CasADi.*  
 
-### Computational Performance
+### Computational Performance with constant wind disturbance 
+
+Where : 
+         $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
+
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | SQP    | 10ms            | 400        | ~5MB          |
-| FL-MPC  |  SQP     | 1.85ms            | 400        | ~5MB          |
+| MS-NMPC  | SQP    | 18.8ms            | 400        | ~5MB          |
+| FL-MPC  |  SQP     | 0.48ms            | 400        | ~5MB          |
 | AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
 ### Tracking Performance with constant wind disturbance 
-  Where : 
-         $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
+  
 
 #### MS-NMPC and FL-MPC Tracking Controllers  
   **1. The quadrotor tracking**: 
@@ -190,17 +193,29 @@ disturbance in 3D space.</b>
  **2. Position tracking**: 
 <p align="center">
   <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.1: MS-NMPC closed-loop position trajectories with constant wind
+  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories with constant wind
 disturbance.</b>
 </p>
 
-**Metrics**:
+### Metrics:
+ **1. RMSE**: 
+```math
+\text{RMSE} \;=\; \sqrt{\frac{1}{N} \sum_{i=1}^{N} 
+\Big[ (x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2 \Big]}
+```
+ **2. Normalized Maximum Deviation**: 
+```math
+\text{MaxDev}[\%] \;=\; 
+\frac{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}
+     {\max\limits_{i} \sqrt{(x_i^{\text{ref}})^2 + (y_i^{\text{ref}})^2 + (z_i^{\text{ref}})^2}}
+     \times 100
+```
 
-| Scheme                        | RMSE   | Max Deviation | Avg. Solve Time | Constraint Violations |
-|-------------------------------|--------|---------------|-----------------|-----------------------|
-| MS-NMPC                       | ...    | ...           | ...             | ...                   |
-| FL-MPC                       | ...    | ...           | ...             | ...                   |
-| AS-NMPC                       | ...    | ...           | ...             | ...                   |
+| Scheme                        | RMSE   | Max Deviation[%] |  Constraint Violations|
+|-------------------------------|--------|---------------|-----------------------|
+| MS-NMPC                       | 0.139    | 0.43           | ...                   |
+| FL-MPC                        | 0.238    | 2.43           | ...                    |
+| AS-NMPC                       | ...    | ...           | ...                      |
 
 
 
