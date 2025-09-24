@@ -219,15 +219,6 @@ disturbance.</b>
 
 ### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
 
-### Optimization Convergence
-<!--- Convergence plots showing cost function evolution --->
-
-- Convergence behavior per scheme:
-  - NMPC (Multiple Shooting): ...
-  - MPC (Feedback Linearisation): ...
-  - NMPC (Active Subspace): .
-
-
 ## Testing & Validation
 
 ### Simulation Environment
