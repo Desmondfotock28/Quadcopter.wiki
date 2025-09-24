@@ -209,10 +209,10 @@ disturbance.</b>
 {\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
 
-| Scheme   | RMSE  | Max Error [%] | Mean Error [%] | Std. Error [%] |
+| Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] |
 |----------|-------|---------------|----------------|----------------|
-| MS-NMPC  | 0.143 | 0.46          | …              | …              |
-| FL-MPC   | 0.124 | 1.39          | …              | …              |
+| MS-NMPC  | 0.143 | 0.185          | 0.139              | 0.031             |
+| FL-MPC   | 0.124 | 0.556          | 0.110             | 0.057              |
 | AS-NMPC  | …     | …             | …              | …              |
 
 
