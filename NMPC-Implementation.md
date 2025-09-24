@@ -205,7 +205,7 @@ disturbance.</b>
 ```
  **2. Normalized Maximum Deviation**: 
 ```math
-\text{MaxError}[\%] \;=\; 
+\text{MaxError} \;=\; 
 {\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
 
