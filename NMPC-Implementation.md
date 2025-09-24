@@ -206,9 +206,7 @@ disturbance.</b>
  **2. Normalized Maximum Deviation**: 
 ```math
 \text{MaxError}[\%] \;=\; 
-\frac{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}
-     {\max\limits_{i} \sqrt{(x_i^{\text{ref}})^2 + (y_i^{\text{ref}})^2 + (z_i^{\text{ref}})^2}}
-     \times 100
+{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
 
 | Scheme   | RMSE  | Max Error [%] | Mean Error [%] | Std. Error [%] |
