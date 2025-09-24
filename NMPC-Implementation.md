@@ -218,6 +218,10 @@ disturbance.</b>
 
 
 ### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
+**1. The quadrotor tracking**: 
+
+ **2. Position tracking**:
+
 
 ## Testing & Validation
 
