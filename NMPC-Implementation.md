@@ -226,7 +226,11 @@ disturbance in 3D space.</b>
 </p> 
 
  **2. Position tracking**:
-
+<p align="center">
+  <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.1: FL-MPC-DOB closed-loop position trajectories with constant wind
+disturbance.</b>
+</p>
 
 ## Testing & Validation
 
