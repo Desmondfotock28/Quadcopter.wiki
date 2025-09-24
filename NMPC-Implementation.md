@@ -205,18 +205,17 @@ disturbance.</b>
 ```
  **2. Normalized Maximum Deviation**: 
 ```math
-\text{MaxDev}[\%] \;=\; 
+\text{MaxError}[\%] \;=\; 
 \frac{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}
      {\max\limits_{i} \sqrt{(x_i^{\text{ref}})^2 + (y_i^{\text{ref}})^2 + (z_i^{\text{ref}})^2}}
      \times 100
 ```
 
-| Scheme                        | RMSE   | Max Deviation[%] |  Constraint Violations|
-|-------------------------------|--------|---------------|-----------------------|
-| MS-NMPC                       | 0.143    | 0.46           | ...                   |
-| FL-MPC                        | 0.124    | 1.39           | ...                    |
-| AS-NMPC                       | ...    | ...           | ...                      |
-
+| Scheme   | RMSE  | Max Error [%] | Mean Error [%] | Std. Error [%] |
+|----------|-------|---------------|----------------|----------------|
+| MS-NMPC  | 0.143 | 0.46          | …              | …              |
+| FL-MPC   | 0.124 | 1.39          | …              | …              |
+| AS-NMPC  | …     | …             | …              | …              |
 
 
 ### Optimization Convergence
