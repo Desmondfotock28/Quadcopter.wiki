@@ -205,27 +205,22 @@ disturbance.</b>
 ```
  **2. Normalized Maximum Deviation**: 
 ```math
-\text{MaxDev}[\%] \;=\; 
-\frac{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}
-     {\max\limits_{i} \sqrt{(x_i^{\text{ref}})^2 + (y_i^{\text{ref}})^2 + (z_i^{\text{ref}})^2}}
-     \times 100
+\text{MaxError} \;=\; 
+{\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
+### Summary
 
-| Scheme                        | RMSE   | Max Deviation[%] |  Constraint Violations|
-|-------------------------------|--------|---------------|-----------------------|
-| MS-NMPC                       | 0.139    | 0.43           | ...                   |
-| FL-MPC                        | 0.238    | 2.43           | ...                    |
-| AS-NMPC                       | ...    | ...           | ...                      |
+| Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] |
+|----------|-------|---------------|----------------|----------------|
+| MS-NMPC  | 0.143 | 0.185          | 0.139              | 0.031             |
+| FL-MPC   | 0.124 | 0.556          | 0.110             | 0.057              |
+| AS-NMPC  | …     | …             | …              | …              |
 
 
+### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
+**1. The quadrotor tracking**: 
 
-### Optimization Convergence
-<!--- Convergence plots showing cost function evolution --->
-
-- Convergence behavior per scheme:
-  - NMPC (Multiple Shooting): ...
-  - MPC (Feedback Linearisation): ...
-  - NMPC (Active Subspace): .
+ **2. Position tracking**:
 
 
 ## Testing & Validation
