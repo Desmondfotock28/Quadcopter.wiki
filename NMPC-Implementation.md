@@ -208,7 +208,7 @@ disturbance.</b>
 \text{MaxError} \;=\; 
 {\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
-
+### Summary
 
 | Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] |
 |----------|-------|---------------|----------------|----------------|
