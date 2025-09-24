@@ -217,6 +217,8 @@ disturbance.</b>
 | AS-NMPC  | …     | …             | …              | …              |
 
 
+### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
+
 ### Optimization Convergence
 <!--- Convergence plots showing cost function evolution --->
 
