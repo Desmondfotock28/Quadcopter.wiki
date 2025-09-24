@@ -218,7 +218,12 @@ disturbance.</b>
 
 
 ### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
-**1. The quadrotor tracking**: 
+**1. The quadrotor tracking**:
+<p align="center">
+  <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.1: FL-MPC-DOB closed-loop position trajectories with constant wind
+disturbance in 3D space.</b>
+</p> 
 
  **2. Position tracking**:
 
