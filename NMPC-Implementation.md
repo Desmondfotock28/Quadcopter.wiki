@@ -253,6 +253,8 @@ disturbance.</b>
 disturbance.</b>
 </p>
 
+### Inverse transformation of virtual control inputs to original voltage commands
+
 ## Testing & Validation
 
 ### Simulation Environment
