@@ -256,6 +256,11 @@ disturbance.</b>
 ### Inverse transformation of virtual control inputs to original voltage commands
 This can be achieved by inverting the feedback linearization control law, $V = \alpha(X) + \beta(X)U$, to solve for the original control input $U$, where $\alpha$ and $\beta$ are vectors and matrices of appropriate dimensions. The obtained $U$ is then mapped to the actual actuator voltages using the mixing matrices. For a more detailed theoretical discussion, see the references on feedback linearization MPC (FL-MPC).
 
+<p align="center">
+  <img src="assets/combine_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.4: MS-MNPC and FL-MPC closed-loop control trajectories with constant wind
+disturbance.</b>
+</p>
 
 ## Testing & Validation
 
