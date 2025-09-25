@@ -239,6 +239,20 @@ disturbance.</b>
 
 ### Optimal closed-loop control trajectories 
 
+  **1. FBL-MPC-DOB**: 
+<p align="center">
+  <img src="assets/virtual_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.3: FL-MPC-DOB closed-loop virtual control trajectories with constant wind
+disturbance.</b>
+</p>
+
+**1. MS-NMPC**: 
+<p align="center">
+  <img src="assets/nmpc_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.3: MS-MNPC closed-loop control trajectories with constant wind
+disturbance.</b>
+</p>
+
 ## Testing & Validation
 
 ### Simulation Environment
