@@ -162,7 +162,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | AS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01diag(1,1,1,1), S = 40I                                    
 
 
-## Performance Analysis
+## Performance Analysis (numerical validation, RMSE, errors, constraints)
 
 *Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code, while AS-NMPC results were obtained using a standalone custom C++ code with CasADi.*  
 
@@ -262,15 +262,19 @@ This can be achieved by inverting the feedback linearization control law, $V = \
 disturbance.</b>
 </p>
 
-## Testing & Validation
+## Testing and Validation of Designed Controllers
 
-### Simulation Environment
+### Software-in-the-Loop (SIL) Validation with ROS/Gazebo
+
+After validating the controllers in simulation through performance analysis, the next step is to assess their behavior in a more realistic environment using STL models within ROS and Gazebo.
+
+#### Simulation Environment
 <!--- Simulation setup screenshots --->
 
 **Test Scenarios**:
-1. **Circular trajectory tracking**: Constant radius, varying altitude
+1. **Circular trajectory tracking**: Constant radius, varying altitude  
 2. **Aggressive maneuvers**: Step inputs, rapid direction changes  
-3. **Disturbance rejection**: Wind gusts, parameter uncertainties
+3. **Disturbance rejection**: Wind gusts, parameter uncertainties  
 4. **Computational stress tests**: Real-time performance validation
 
 ### Validation Methodology
