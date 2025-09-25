@@ -294,7 +294,6 @@ The control law $\mathbf{V} \in \mathbb{R}^{4\times 1}$ that linearizes the nonl
 ```
 Where $\alpha(\mathbf{X})$ is a 4x1 vector of scalar functions and $\beta(\mathbf{X})$ is a 4x4 matrix of scalar functions. To determine the control law $V$ , a new state vector $W$ is defined as: 
 
-vector W is defined as:
 ```math
 W = h(X)
 ```
