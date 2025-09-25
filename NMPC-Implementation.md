@@ -237,6 +237,8 @@ disturbance.</b>
 | FL-MPC  | 0.143 | 0.185         | 0.139          | 0.031          | 0.48             |  ~5                |
 | FL-MPC-DOB   | 0.0878 | 0.556         | 0.0584        | 0.0655          | 0.18                | ~5                 |
 
+### Optimal closed-loop control trajectories 
+
 ## Testing & Validation
 
 ### Simulation Environment
