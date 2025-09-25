@@ -254,6 +254,8 @@ disturbance.</b>
 </p>
 
 ### Inverse transformation of virtual control inputs to original voltage commands
+This can be achieved by inverting the feedback linearization control law, \(V = \alpha(X) + \Beta(X) U\), to solve for the original control input \(U\), where \(\alpha\) and \(\Beta\) are vectors and matrices of appropriate dimensions. The obtained \(U\) is then mapped to the actual actuator voltages using the mixing matrices. For a more detailed theoretical discussion, see the references on feedback linearization MPC (FL-MPC).
+
 
 ## Testing & Validation
 
