@@ -208,12 +208,10 @@ disturbance.</b>
 \text{MaxError} \;=\; 
 {\max\limits_{i} \sqrt{(x_i - x_i^{\text{ref}})^2 + (y_i - y_i^{\text{ref}})^2 + (z_i - z_i^{\text{ref}})^2}}    
 ```
-### Summary
-
 | Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] |
 |----------|-------|---------------|----------------|----------------|
-| MS-NMPC  | 0.143 | 0.185          | 0.139              | 0.031             |
-| FL-MPC   | 0.124 | 0.556          | 0.110             | 0.057              |
+| MS-NMPC  | 0.143 | 0.185         | 0.139          | 0.031          |
+| FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
 | AS-NMPC  | …     | …             | …              | …              |
 
 
@@ -221,12 +219,25 @@ disturbance.</b>
 **1. The quadrotor tracking**:
 <p align="center">
   <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.1: FL-MPC-DOB closed-loop position trajectories with constant wind
+  <b> Simulation No.2: FL-MPC-DOB closed-loop position trajectories with constant wind
 disturbance in 3D space.</b>
 </p> 
 
  **2. Position tracking**:
+<p align="center">
+  <img src="assets/xyz_subplots_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <b> Simulation No.2: FL-MPC-DOB closed-loop position trajectories with constant wind
+disturbance.</b>
+</p>
 
+### Summary
+
+| Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] | Solver Time [ms] | Memory Usage [MB] |
+|----------|-------|---------------|----------------|----------------|------------------|-------------------|
+| FL-MPC  | 0.143 | 0.185         | 0.139          | 0.031          | 0.48             |  ~5                |
+| FL-MPC-DOB   | 0.0878 | 0.556         | 0.0584        | 0.0655          | 0.18                | ~5                 |
+
+### Optimal closed-loop control trajectories 
 
 ## Testing & Validation
 
