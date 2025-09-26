@@ -215,7 +215,7 @@ disturbance.</b>
 | AS-NMPC  | …     | …             | …              | …              |
 
 
-### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
+### FL-MPC Tracking Controllers with Disturbance Observer (FL-MPC-DOB)
 **1. The quadrotor tracking**:
 <p align="center">
   <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
