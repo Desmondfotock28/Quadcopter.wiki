@@ -262,7 +262,7 @@ disturbance.</b>
 
 ## Testing and Validation of Designed Controllers
 
-### Software-in-the-Loop (SIL) Validation with ROS/Gazebo
+### Software-in-the-Loop (SIL) Validation with ROS2/Gazebo and PX4
 
 After validating the controllers in simulation through performance analysis, the next step is to assess their behavior in a more realistic environment using STL models within ROS and Gazebo.
 
