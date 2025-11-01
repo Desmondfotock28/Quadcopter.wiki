@@ -264,6 +264,11 @@ disturbance.</b>
 
 ### Software-in-the-Loop (SIL) Validation with ROS2/Gazebo and PX4
 
+![Status](https://img.shields.io/badge/Status-Experimental-orange)
+[![ROS 2 Compatible](https://img.shields.io/badge/ROS%202-Humble-blue)](https://docs.ros.org/en/humble/index.html)
+[![PX4 Compatible](https://img.shields.io/badge/PX4-Autopilot-pink)](https://github.com/PX4/PX4-Autopilot)
+[![Solver: ACADOS](https://img.shields.io/badge/Solver-ACADOS-brightgreen)](https://github.com/acados/acados)
+
 After validating the controllers in simulation through performance analysis, the next step is to assess their behavior in a more realistic environment using STL models within ROS and Gazebo.
 
 #### Simulation Environment
