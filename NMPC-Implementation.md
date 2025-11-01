@@ -276,11 +276,7 @@ This ROS2 package implements a nonlinear model predictive control (NMPC) pipelin
 #### Simulation Environment
 <!--- Simulation setup screenshots --->
 
-**Test Scenarios**:
-1. **Circular trajectory tracking**: Constant radius, varying altitude  
-2. **Aggressive maneuvers**: Step inputs, rapid direction changes  
-3. **Disturbance rejection**: Wind gusts, parameter uncertainties  
-4. **Computational stress tests**: Real-time performance validation
+![Cover](media/nmpc_px4_ros2_clip.gif)
 
 ### Validation Methodology
 
