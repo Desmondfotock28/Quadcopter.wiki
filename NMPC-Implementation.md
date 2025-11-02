@@ -304,11 +304,31 @@ This package has been tested with ROS2 Humble on Ubuntu 22.04. Ensure your syste
 1. **ROS2 Humble:** [https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 2. **PX4 Autopilot Source:** [https://docs.px4.io/main/en/dev_setup/building_px4.html](https://docs.px4.io/main/en/dev_setup/building_px4.html)
 3. **ROS2 PX4 Setup:** [https://docs.px4.io/main/en/ros2/user_guide.html](https://docs.px4.io/main/en/ros2/user_guide.html)
-4. **ACADOS:** (*Note:* Installation instructions for ACADOS are provided below.)
+4. **ACADOS:** (*Note:* Installation instructions for ACADOS can be found [here](https://docs.acados.org/installation/).)
 5. **QGroundControl Daily Build:** [https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html)
 
 ### Install
 To install this package you can follow  approache:
+Assume that Acados has already been install, if not follow the link above for the installation of acados 
+
+1. Clone the repositories if you haven't done so yet 
+```bash
+git clone https://github.com/Desmondfotock28/Quadcopter.git
+```
+2. Goto the acados python script in:
+```bash
+cd /Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
+```
+3. (Optional) Define system dynamics, constraints, solver options and generate C code.
+> [!NOTE]
+> This step is optional since the model/solver are already defined for a standard F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
+> Please makesure you go the cmake list in Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
+```bash
+cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
+python3 nmpc_flight_mode.py
+```
+
+
 
 
 
