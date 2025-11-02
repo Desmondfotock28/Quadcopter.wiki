@@ -321,16 +321,32 @@ cd /Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros
 ```
 3. (Optional) Define system dynamics, constraints, solver options and generate C code.
 > [!NOTE]
-> This step is optional since the model/solver are already defined for a standard F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
+> This step is optional since the model/solver are already defined for a standard x500/F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
 > Please makesure you go the cmake list in Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
 ```bash
 cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
 python3 nmpc_flight_mode.py
 ```
-
-
-
-
+4. Build ROS2 packages
+```bash
+cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws
+colcon build
+```
+5. Launch PX4 Simulation
+```bash
+cd <PX4-Autopilot source directory>(this part is still on developement, so we need a create custom F450)
+make px4_sitl gz_x500  
+```
+6. On a different terminal
+```bash
+MicroXRCEAgent udp4 -p 8888
+```
+7. Launch NMPC Flight Mode
+```bash
+source install/setup.bash
+ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
+```
+8.  Open QGroundControl Daily Build - Arm the drone, takeoff, select **NMPC Flight Mode** from the list of available flight modes
 
 
 ## Implementation Challenges & Solutions
