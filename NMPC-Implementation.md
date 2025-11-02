@@ -343,6 +343,7 @@ MicroXRCEAgent udp4 -p 8888
 ```
 7. Launch NMPC Flight Mode
 ```bash
+cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws
 source install/setup.bash
 ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 ```
