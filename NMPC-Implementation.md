@@ -278,7 +278,35 @@ This ROS2 package implements a nonlinear model predictive control (NMPC) pipelin
 
 ![Cover](media/nmpc_px4_ros2_clip.gif)
 
-### Validation Methodology
+### Features
+1. **System Dynamics and Solver Setup**  
+   - Utility script to define system dynamics, constraints, and solver options for NMPC.  
+   - Automatically generates C code for the solver using ACADOS.  
+
+2. **Trajectory Generation**  
+   - Utility script to generate common trajectories (e.g. helix). 
+
+3. **Trajectory Tracking Node**  
+   - ROS 2 node that utilizes the generated C solver to control the drone through direct actuator inputs through the PX4 ROS2 Interface Library.  
+
+4. **Odometry Republisher Node**  
+   - Converts PX4's odometry (provided as a uORB topic) to a standard ROS 2 odometry message for visualization in Rviz.  
+
+5. **External State Estimation Integration**  
+   - Node to subscribe to external state estimation topics (motion capture system, visual inertial odometry, lidar inertial odometry, etc)
+   - Fuses external state estimation with PX4's state estimation using the navigation interface of the PX4 ROS 2 Interface Library.  
+
+6. **Utility Library**  
+   - Functions to convert between NED (North-East-Down) and ENU (East-North-Up) coordinate systems.  
+   - Functions to transform between forward-right-down (FRD) and forward-left-up (FLU) body frames.
+### Requirements
+This package has been tested with ROS2 Humble on Ubuntu 22.04. Ensure your system meets the following requirements:
+1. **ROS2 Humble:** [https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
+2. **PX4 Autopilot Source:** [https://docs.px4.io/main/en/dev_setup/building_px4.html](https://docs.px4.io/main/en/dev_setup/building_px4.html)
+3. **ROS2 PX4 Setup:** [https://docs.px4.io/main/en/ros2/user_guide.html](https://docs.px4.io/main/en/ros2/user_guide.html)
+4. **ACADOS:** (*Note:* Installation instructions for ACADOS are provided below.
+5. **QGroundControl Daily Build:** [https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html)
+
 
 ## Implementation Challenges & Solutions
 
