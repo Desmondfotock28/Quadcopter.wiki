@@ -309,7 +309,8 @@ This package has been tested with ROS2 Humble on Ubuntu 22.04. Ensure your syste
 
 ### Install
 To install this package you can follow  approache:
-Assume that Acados has already been install, if not follow the link above for the installation of acados 
+
+It is assumed that ACADOS is already installed. If not, refer to the link above for installation instructions.
 
 1. Clone the repositories if you haven't done so yet 
 ```bash
