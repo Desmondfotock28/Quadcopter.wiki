@@ -307,6 +307,11 @@ This package has been tested with ROS2 Humble on Ubuntu 22.04. Ensure your syste
 4. **ACADOS:** (*Note:* Installation instructions for ACADOS are provided below.)
 5. **QGroundControl Daily Build:** [https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html)
 
+### Install
+To install this package you can follow  approache:
+
+
+
 
 ## Implementation Challenges & Solutions
 
