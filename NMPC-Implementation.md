@@ -330,7 +330,7 @@ python3 nmpc_flight_mode.py
 ```
 4. Build ROS2 packages
 ```bash
-cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws
+cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src
 colcon build
 ```
 5. Launch PX4 Simulation
