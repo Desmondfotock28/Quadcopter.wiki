@@ -318,7 +318,7 @@ git clone https://github.com/Desmondfotock28/Quadcopter.git
 ```
 2. Goto the acados python script in:
 ```bash
-cd /Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
+cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
 ```
 3. (Optional) Define system dynamics, constraints, solver options and generate C code.
 > [!NOTE]
