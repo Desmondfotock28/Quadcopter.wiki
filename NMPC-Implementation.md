@@ -318,19 +318,19 @@ git clone https://github.com/Desmondfotock28/Quadcopter.git
 ```
 2. Goto the acados python script in:
 ```bash
-cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
+cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
 ```
 3. (Optional) Define system dynamics, constraints, solver options and generate C code.
 > [!NOTE]
 > This step is optional since the model/solver are already defined for a standard x500/F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
 > Please makesure you go the cmake list in Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
 ```bash
-cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/nmpc_px4_ros2/scripts
+cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
 python3 nmpc_flight_mode.py
 ```
 4. Build ROS2 packages
 ```bash
-cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws
+cd ~/Quadcopter/nmpc_px4_ros2_ws
 colcon build
 ```
 5. Launch PX4 Simulation
@@ -344,7 +344,7 @@ MicroXRCEAgent udp4 -p 8888
 ```
 7. Launch NMPC Flight Mode
 ```bash
-cd ~/Quadcopter/src/drone_control/nmpc_px4_ros2_ws
+cd ~/Quadcopter/nmpc_px4_ros2_ws
 source install/setup.bash
 ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 ```
