@@ -323,7 +323,7 @@ cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
 3. (Optional) Define system dynamics, constraints, solver options and generate C code.
 > [!NOTE]
 > This step is optional since the model/solver are already defined for a standard x500/F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
-> Please makesure you go the cmake list in Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
+> Please makesure you go to the cmake list in Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
 ```bash
 cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
 python3 nmpc_flight_mode.py
