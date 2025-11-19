@@ -399,6 +399,7 @@ ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 - **Master Thesis**: Fomelack, D. F. (2024). Dimensionality Reduction in Reinforcement Learning. [See Master Thesis](https://github.com/Desmondfotock28/Quadcopter/blob/main/documents/DesmondFotock_master_thesis.pdf)
 
 ## Contact
+
 Desmond Fotock - [fotockd@yahoo.co.uk](mailto:fotockd@yahoo.co.uk)
 ---
 
