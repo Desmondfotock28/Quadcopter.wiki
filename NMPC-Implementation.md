@@ -398,6 +398,8 @@ ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 - **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
 - **Master Thesis**: Fomelack, D. F. (2024). Dimensionality Reduction in Reinforcement Learning. [See Master Thesis](https://github.com/Desmondfotock28/Quadcopter/blob/main/documents/DesmondFotock_master_thesis.pdf)
 
+## Contact
+Desmond Fotock - [fotockd@yahoo.co.uk](mailto:fotockd@yahoo.co.uk)
 ---
 
 *This NMPC implementation showcases advanced control techniques with focus on real-time performance and practical deployment, demonstrating both theoretical understanding and engineering implementation skills.*
