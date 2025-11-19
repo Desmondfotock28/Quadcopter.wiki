@@ -334,7 +334,11 @@ cd ~/Quadcopter/nmpc_px4_ros2_ws
 colcon build
 ```
 5. Launch PX4 Simulation
+   run custom Drone model F450 
 ```bash
+cd ~/Quadcopter/models
+cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
+cd ~/Quadcopter/models/airframes 
 cd <PX4-Autopilot source directory>(this part is still on developement, so we need a create custom F450)
 make px4_sitl gz_x500  
 ```
