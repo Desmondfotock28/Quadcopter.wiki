@@ -340,6 +340,7 @@ cd ~/Quadcopter/models
 cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
 cd ~/Quadcopter/models/airframes 
 cp 22000_gz_quad_f450_camera 22000_gz_quad_f450_camera.post  ~/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/airframes/
+cd ~/PX4-Autopilot
 make px4_sitl gz_quad_f450_camera 
 ```
 6. On a different terminal
