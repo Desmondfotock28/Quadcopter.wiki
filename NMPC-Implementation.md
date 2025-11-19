@@ -401,6 +401,7 @@ ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 ## Contact
 
  **Fotock Desmond**: [fotockd@yahoo.co.uk](mailto:fotockd@yahoo.co.uk)
+If you encounter any difficulties, feel free to reach out through the Issues section. If you find any bugs or have suggestions for improvements, don’t hesitate to open a pull request.
 
 
 *This NMPC implementation showcases advanced control techniques with focus on real-time performance and practical deployment, demonstrating both theoretical understanding and engineering implementation skills.*
