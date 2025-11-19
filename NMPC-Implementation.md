@@ -333,8 +333,7 @@ python3 nmpc_flight_mode.py
 cd ~/Quadcopter/nmpc_px4_ros2_ws
 colcon build
 ```
-5. Launch PX4 Simulation
-   run custom Drone model F450 
+5. Launch the PX4 simulation and load the custom F450 drone model 
 ```bash
 cd ~/Quadcopter/models
 cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
