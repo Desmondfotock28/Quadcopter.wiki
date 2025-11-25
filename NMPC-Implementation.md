@@ -335,7 +335,7 @@ colcon build
 ```
 5. Open a new terminal and launch the PX4 simulation with the custom F450 drone model. 
 ```bash
-cd ~/Quadcopter/models
+cd ~/Quadcopter/model
 cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
 cd ~/Quadcopter/models/airframes 
 cp 22000_gz_quad_f450_camera 22000_gz_quad_f450_camera.post  ~/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/airframes/
