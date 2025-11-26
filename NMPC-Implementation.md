@@ -278,7 +278,7 @@ This ROS2 package implements a nonlinear model predictive control (NMPC) pipelin
 <p align="center">
   <img src="https://raw.githubusercontent.com/Desmondfotock28/Quadcopter/main/nmpc_px4_ros2_ws/src/media/nmpc_px4_ros2_clip.gif" 
        alt="Simulation GIF" width="800"/><br>
-  <b>Simulation No.1: NMPC closed-loop trajectories with PX4 and ROS2.</b>
+  <b>NMPC closed-loop trajectories with PX4 and ROS2.</b>
 </p>
 
 ### Features
