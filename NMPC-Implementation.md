@@ -63,64 +63,11 @@ Our NMPC-based framework focuses on **trajectory tracking** and **autonomous fli
 
 ### Trajectory Generation
 
-We implement several types of reference trajectories to evaluate the system's performance:
+Reference trajectories are used to evaluate controller performance, including step responses, circular paths, and time-varying yaw trajectories. For mathematical formulations, see [Control Theory - Trajectory Design](Control-Theory#trajectory-design).
 
-**1. Linear trajectories**:
+### Cost Function & Problem Formulation
 
-The first simulation tests the system's response to step inputs in all four trajectory dimensions. The setpoints for Test #1 were:  
-```math
-\mathbf{x}_\text{ref} =
-\left\{
-\begin{array}{l}
-x_c = 1\,\mathrm{m} \\
-y_c = 1\,\mathrm{m} \\
-z_c = 1\,\mathrm{m} \\
-\psi_c = 60^\circ
-\end{array}
-\right.
-```
-**2. Circular Trajectories**: 
- 
-The system was also tested on trajectories that vary over time, such as a circular path. This trajectory is defined as:
-```math
-\mathbf{x}_\text{ref}^\text{circular} =
-\left\{
-\begin{array}{l}
-x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
-y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
-z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t 
-\end{array}
-\right.
-```
-**3. Circular Trajectories type 2**: 
-
-The system is additionally tested on circular trajectories with a **time-varying yaw angle**. This allows evaluating the controller’s ability to track both position and orientation over time. The trajectory is defined as:
-
-```math
-\mathbf{x}_\text{ref}^\text{circular2} =
-\begin{cases}
-x_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t - \frac{\pi}{2}\right) \\
-y_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t \right) \\
-z_c(t) = 0.05 \, t \\
-\psi_c(t) = 50 \, t
-\end{cases}
-```
-
-### Cost Function Design
-
-In this work, the design of the cost function is central to the performance of the NMPC controller. The cost function penalizes deviations from the reference trajectory and excessive control effort over the prediction horizon.
-
-For a prediction horizon $\(t \in [t_0, t_f]\)$, the continuous-time cost function is defined as:
-```math
-J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top S (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
-
-```
-where:
-- $x(t)$ is the system state vector
-- $u(t)$ is the control input vector
-- $x_{ref}(t)$ and $u_{ref}(t)$ are the reference state and input trajectories
-- $Q$ and $R$ are weighting matrices for state and input tracking
-- $S$ is the terminal state weight matrix at the end of the horizon
+The NMPC cost function penalizes tracking errors and control effort. For the mathematical formulation and optimal control problem details, see [Control Theory - Optimal Control Formulations](Control-Theory#optimal-control-formulations).
 
 ### Constraint Handling
 
@@ -262,101 +209,17 @@ disturbance.</b>
 
 ## Testing and Validation of Designed Controllers
 
-### Software-in-the-Loop (SIL) Validation with ROS2/Gazebo and PX4
+### Software-in-the-Loop (SIL) Validation
 
-![Status](https://img.shields.io/badge/Status-Experimental-orange)
-[![ROS 2 Compatible](https://img.shields.io/badge/ROS%202-Humble-blue)](https://docs.ros.org/en/humble/index.html)
-[![PX4 Compatible](https://img.shields.io/badge/PX4-Autopilot-pink)](https://github.com/PX4/PX4-Autopilot)
-[![Solver: ACADOS](https://img.shields.io/badge/Solver-ACADOS-brightgreen)](https://github.com/acados/acados)
+After validating the controllers through numerical simulation and performance analysis, the next step is to assess their behavior in a more realistic environment using ROS2 and Gazebo with PX4 SITL.
 
-After validating the controllers in simulation through performance analysis, the next step is to assess their behavior in a more realistic environment using STL models within ROS and Gazebo.
-
-This ROS2 package implements a nonlinear model predictive control (NMPC) pipeline for trajectory tracking of aerial vehicles running PX4 Autopilot. It uses ACADOS to define and solve the optimal control problem (OCP). The OCP is set up in Python and ACADOS generates C code for the solver, which is used in a ROS2 C++ node to compute optimal control inputs based on the drone’s current state and reference trajectory. The package uses the PX4 ROS2 Interface library developed by [Auterion](https://github.com/Auterion/px4-ros2-interface-lib), which simplifies communication with PX4 and eliminates the need to directly handle uORB topics. This abstraction allows for better integration with PX4’s failsafe checks
-
-#### Simulation Environment
+For complete SITL setup instructions, requirements, and installation steps, see [ROS Integration - SITL Simulation Setup](ROS-Integration#sitl-simulation-setup).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Desmondfotock28/Quadcopter/main/nmpc_px4_ros2_ws/src/media/nmpc_px4_ros2_clip.gif" 
+  <img src="https://raw.githubusercontent.com/Desmondfotock28/Quadcopter/main/nmpc_px4_ros2_ws/src/media/nmpc_px4_ros2_clip.gif"
        alt="Simulation GIF" width="800"/><br>
   <b>NMPC closed-loop trajectories with PX4 and ROS2.</b>
 </p>
-
-### Features
-
-1. **System Dynamics and Solver Setup**  
-   - Utility script to define system dynamics, constraints, and solver options for NMPC.  
-   - Automatically generates C code for the solver using ACADOS.  
-
-2. **Trajectory Generation**  
-   - Utility script to generate common trajectories (e.g. helix). 
-
-3. **Trajectory Tracking Node**  
-   - ROS 2 node that utilizes the generated C solver to control the drone through direct actuator inputs through the PX4 ROS2 Interface Library.  
-
-4. **Odometry Republisher Node**  
-   - Converts PX4's odometry (provided as a uORB topic) to a standard ROS 2 odometry message for visualization in Rviz.  
-
-5. **External State Estimation Integration**  
-   - Node to subscribe to external state estimation topics (motion capture system, visual inertial odometry, lidar inertial odometry, etc)
-   - Fuses external state estimation with PX4's state estimation using the navigation interface of the PX4 ROS 2 Interface Library.  
-
-6. **Utility Library**  
-   - Functions to convert between NED (North-East-Down) and ENU (East-North-Up) coordinate systems.  
-   - Functions to transform between forward-right-down (FRD) and forward-left-up (FLU) body frames.
-### Requirements
-This package has been tested with ROS2 Humble on Ubuntu 22.04. Ensure your system meets the following requirements:
-1. **ROS2 Humble:** [https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
-2. **PX4 Autopilot Source:** [https://docs.px4.io/main/en/dev_setup/building_px4.html](https://docs.px4.io/main/en/dev_setup/building_px4.html)
-3. **ROS2 PX4 Setup:** [https://docs.px4.io/main/en/ros2/user_guide.html](https://docs.px4.io/main/en/ros2/user_guide.html)
-4. **ACADOS:** (*Note:* Installation instructions for ACADOS can be found [here](https://docs.acados.org/installation/).)
-5. **QGroundControl Daily Build:** [https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html)
-
-### Install
-To install this package you can follow  approache:
-
-It is assumed that ACADOS is already installed. If not, refer to the link above for installation instructions.
-
-1. Clone the repositories if you haven't done so yet 
-```bash
-git clone https://github.com/Desmondfotock28/Quadcopter.git
-```
-2. Goto the acados python script in:
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
-```
-3. (Optional) Define system dynamics, constraints, solver options and generate C code.
-> [!NOTE]
-> This step is optional since the model/solver are already defined for a standard F450 frame drone. This step needs to be one if you change the system parameters or you want to use a different model or different solver options.
-> Please makesure you go to the cmake list in Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2 and modify the path that point to the acados lib folder and acados Include directories. 
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
-python3 nmpc_flight_mode.py
-```
-4. Build ROS2 packages
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws
-colcon build
-```
-5. Open a new terminal and launch the PX4 simulation with the custom F450 drone model. 
-```bash
-cd ~/Quadcopter/model
-cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
-cd ~/Quadcopter/model/airframes 
-cp 22000_gz_quad_f450_camera 22000_gz_quad_f450_camera.post  ~/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/airframes/
-cd ~/PX4-Autopilot
-make px4_sitl gz_quad_f450_camera 
-```
-6. On a different terminal
-```bash
-MicroXRCEAgent udp4 -p 8888
-```
-7. Launch NMPC Flight Mode
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws
-source install/setup.bash
-ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
-```
-8.  Open QGroundControl Daily Build - Arm the drone, takeoff, select **NMPC Flight Mode** from the list of available flight modes
 
 
 ## Implementation Challenges & Solutions
@@ -402,11 +265,6 @@ ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 - **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
 - **Master Thesis**: Fomelack, D. F. (2024). Dimensionality Reduction in Reinforcement Learning. [See Master Thesis](https://github.com/Desmondfotock28/Quadcopter/blob/main/documents/DesmondFotock_master_thesis.pdf)
 
-## Contact
-
- **Fotock Desmond**: [fotockd@yahoo.co.uk](mailto:fotockd@yahoo.co.uk)
-
-If you encounter any difficulties, feel free to reach out through the Issues section. If you find any bugs or have suggestions for improvements, don’t hesitate to open a pull request.
-
+---
 
 *This NMPC implementation showcases advanced control techniques with focus on real-time performance and practical deployment, demonstrating both theoretical understanding and engineering implementation skills.*

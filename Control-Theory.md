@@ -262,7 +262,95 @@ The trajectory optimization problem in continuous time:
 \mathbf{x}(\tau) \in \mathbb{X}, \quad \mathbf{u}(\tau) \in \mathbb{U}
 \end{align*}
 ```
-in which $J$ is the cost performance
+in which $J$ is the cost performance.
+
+### Cost Function Design
+
+The cost function penalizes deviations from the reference trajectory and excessive control effort over the prediction horizon. For a prediction horizon $t \in [t_0, t_f]$, the continuous-time cost function is defined as:
+
+```math
+J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top S (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
+```
+
+where:
+- $x(t)$ is the system state vector
+- $u(t)$ is the control input vector
+- $x_{ref}(t)$ and $u_{ref}(t)$ are the reference state and input trajectories
+- $Q$ and $R$ are weighting matrices for state and input tracking
+- $S$ is the terminal state weight matrix at the end of the horizon
+
+### MPC Problem Formulation
+
+We consider the general **finite-horizon continuous-time optimal control problem (OCP)** underlying Model Predictive Control (MPC):
+
+```math
+\begin{aligned}
+\min_{u(\cdot)} \quad & J(x(t), u(t)) \\[6pt]
+\text{s.t.} \quad
+& \dot{x}(t) = f(x(t), u(t)) + d(t), \quad t \in [0, T] \\[6pt]
+& u(t) \in \mathcal{U}, \quad t \in [0, T] \\[6pt]
+& x(t) \in \mathcal{X}, \quad t \in [0, T] \\[6pt]
+& d(t) \in \mathcal{D}, \quad t \in [0, T] \\[6pt]
+& x(0) = x_0
+\end{aligned}
+```
+
+where:
+- $f(\cdot)$ describes the system dynamics
+- $J(x(t), u(t))$ is the cost functional (tracking error + control effort)
+- $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets
+- $d(t)$ is additive disturbance to the system
+
+For implementation details and performance results, see [NMPC Implementation](NMPC-Implementation).
+
+## Trajectory Design
+
+Reference trajectories are used to evaluate controller tracking performance. Several trajectory types are implemented:
+
+### Linear Trajectories (Step Response)
+
+Tests the system's response to step inputs in position and yaw:
+```math
+\mathbf{x}_\text{ref} =
+\left\{
+\begin{array}{l}
+x_c = 1\,\mathrm{m} \\
+y_c = 1\,\mathrm{m} \\
+z_c = 1\,\mathrm{m} \\
+\psi_c = 60^\circ
+\end{array}
+\right.
+```
+
+### Circular Trajectories (Type 1)
+
+Time-varying trajectory following a circular path:
+```math
+\mathbf{x}_\text{ref}^\text{circular} =
+\left\{
+\begin{array}{l}
+x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
+y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
+z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t
+\end{array}
+\right.
+```
+
+### Circular Trajectories with Time-Varying Yaw (Type 2)
+
+Evaluates the controller's ability to track both position and orientation over time:
+```math
+\mathbf{x}_\text{ref}^\text{circular2} =
+\begin{cases}
+x_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t - \frac{\pi}{2}\right) \\
+y_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t \right) \\
+z_c(t) = 0.05 \, t \\
+\psi_c(t) = 50 \, t
+\end{cases}
+```
+
+For tracking performance results with these trajectories, see [NMPC Implementation - Performance Analysis](NMPC-Implementation#performance-analysis).
+
 ## PID Controller 
 To stabilize the quadcopter, a PID controller is used in cascade with an NMPC controller. The PID controller offers advantages such as a simple structure and ease of implementation. The general form of the PID controller is:
 

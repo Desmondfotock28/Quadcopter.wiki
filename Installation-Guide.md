@@ -27,10 +27,10 @@ pip3 install -r requirements.txt
 cd Quadcopter/algorithms/nmpc
 
 # Test single shooting NMPC
-python single_shooting_nmpc.py
+python Multiple_Single_shooting/single_shooting_nmpc.py
 
-# Test multiple shooting NMPC  
-python multiple_shooting_nmpc.py
+# Test multiple shooting NMPC
+python Multiple_Single_shooting/multiple_shooting_nmpc.py
 
 # Test active subspace methods
 python active_subspace/single_shooting_active_subspace.py
@@ -84,11 +84,11 @@ ssh [username]@[rpi-ip-address]
 cd ~/Quadcopter
 
 # Option 1: Run with helper script
-./run_mavros2_motor_test.sh
+./scripts/run_mavros2_motor_test.sh
 
 # Option 2: Manual start (two terminals)
 # Terminal 1:
-./start_mavros2.sh
+./scripts/start_mavros2.sh
 
 # Terminal 2:
 ros2 run drone_control motor_test_mavros2
@@ -103,7 +103,7 @@ ros2 run drone_control motor_test_mavros2
 | Task | Where to Run | Command |
 |------|--------------|---------|
 | NMPC algorithm testing | Local PC | `python algorithms/nmpc/*.py` |
-| Motor control | Raspberry Pi (SSH) | `./run_mavros2_motor_test.sh` |
+| Motor control | Raspberry Pi (SSH) | `./scripts/run_mavros2_motor_test.sh` |
 | Build ROS2 package | Raspberry Pi (SSH) | `colcon build --packages-select drone_control` |
 
 ---
