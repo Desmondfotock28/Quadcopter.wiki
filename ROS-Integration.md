@@ -157,64 +157,42 @@ This ROS2 package implements a nonlinear model predictive control (NMPC) pipelin
 5. **External State Estimation Integration** - Fuses external state estimation (mocap, VIO, LIO) with PX4
 6. **Utility Library** - NED/ENU and FRD/FLU coordinate transformations
 
-### Requirements
-
-- **ROS2 Humble:** [Installation Guide](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
-- **PX4 Autopilot Source:** [Building PX4](https://docs.px4.io/main/en/dev_setup/building_px4.html)
-- **ROS2 PX4 Setup:** [User Guide](https://docs.px4.io/main/en/ros2/user_guide.html)
-- **ACADOS:** [Installation](https://docs.acados.org/installation/)
-- **QGroundControl Daily Build:** [Getting Started](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/getting_started/index.html)
-
 ### Installation
 
-It is assumed that ACADOS is already installed.
+For installation steps (dependencies, building, copying Gazebo models), see [Installation Guide - SITL Simulation Setup](Installation-Guide#part-3-sitl-simulation-setup).
 
-1. Clone the repository:
+### Running the Simulation
+
+Once installed, run in three separate terminals:
+
+**Terminal 1: PX4 SITL**
 ```bash
-git clone https://github.com/Desmondfotock28/Quadcopter.git
-```
-
-2. Navigate to the acados python script:
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
-```
-
-3. (Optional) Generate C code for custom model/solver:
-> **Note:** This step is optional since the model/solver are already defined for a standard F450 frame. Only needed if you change system parameters or want different solver options. Update the CMakeLists.txt paths to your acados installation.
-
-```bash
-python3 nmpc_flight_mode.py
-```
-
-4. Build ROS2 packages:
-```bash
-cd ~/Quadcopter/nmpc_px4_ros2_ws
-colcon build
-```
-
-5. Launch PX4 simulation with custom F450 model:
-```bash
-cd ~/Quadcopter/model
-cp -r quad_f450_camera quad_f450_camera_base ~/PX4-Autopilot/Tools/simulation/gz/models/
-cd ~/Quadcopter/model/airframes
-cp 22000_gz_quad_f450_camera 22000_gz_quad_f450_camera.post ~/PX4-Autopilot/ROMFS/px4fmu_common/init.d-posix/airframes/
 cd ~/PX4-Autopilot
 make px4_sitl gz_quad_f450_camera
 ```
 
-6. Start MicroXRCEAgent:
+**Terminal 2: MicroXRCEAgent**
 ```bash
 MicroXRCEAgent udp4 -p 8888
 ```
 
-7. Launch NMPC Flight Mode:
+**Terminal 3: NMPC Flight Mode**
 ```bash
 cd ~/Quadcopter/nmpc_px4_ros2_ws
 source install/setup.bash
 ros2 launch nmpc_px4_ros2_bringup bringup.launch.py
 ```
 
-8. In QGroundControl: Arm the drone, takeoff, and select **NMPC Flight Mode** from available flight modes.
+**In QGroundControl:** Arm the drone, takeoff, and select **NMPC Flight Mode** from available flight modes.
+
+### Optional: Regenerate Solver
+
+If you modify system parameters or want different solver options:
+```bash
+cd ~/Quadcopter/nmpc_px4_ros2_ws/src/nmpc_px4_ros2/scripts
+python3 nmpc_flight_mode.py
+```
+Then rebuild the workspace and update CMakeLists.txt paths to your Acados installation.
 
 For algorithm details and performance analysis, see [NMPC Implementation](NMPC-Implementation).
 
