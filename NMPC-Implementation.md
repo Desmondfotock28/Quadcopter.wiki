@@ -274,10 +274,11 @@ After validating the controllers in simulation through performance analysis, the
 This ROS2 package implements a nonlinear model predictive control (NMPC) pipeline for trajectory tracking of aerial vehicles running PX4 Autopilot. It uses ACADOS to define and solve the optimal control problem (OCP). The OCP is set up in Python and ACADOS generates C code for the solver, which is used in a ROS2 C++ node to compute optimal control inputs based on the drone’s current state and reference trajectory. The package uses the PX4 ROS2 Interface library developed by [Auterion](https://github.com/Auterion/px4-ros2-interface-lib), which simplifies communication with PX4 and eliminates the need to directly handle uORB topics. This abstraction allows for better integration with PX4’s failsafe checks
 
 #### Simulation Environment
-<!--- Simulation setup screenshots --->
 
-![Cover](media/nmpc_px4_ros2_clip.gif)
-
+<p align="center">
+  <img src="media/nmpc_px4_ros2_clip.gif" alt="Simulation GIF" width="800"/><br>
+  <b>Simulation No.1: NMPC closed-loop trajectories with PX4 and ROS2.</b>
+</p>
 ### Features
 1. **System Dynamics and Solver Setup**  
    - Utility script to define system dynamics, constraints, and solver options for NMPC.  
