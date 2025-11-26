@@ -279,7 +279,9 @@ This ROS2 package implements a nonlinear model predictive control (NMPC) pipelin
   <img src="media/nmpc_px4_ros2_clip.gif" alt="Simulation GIF" width="800"/><br>
   <b>Simulation No.1: NMPC closed-loop trajectories with PX4 and ROS2.</b>
 </p>
+
 ### Features
+
 1. **System Dynamics and Solver Setup**  
    - Utility script to define system dynamics, constraints, and solver options for NMPC.  
    - Automatically generates C code for the solver using ACADOS.  
