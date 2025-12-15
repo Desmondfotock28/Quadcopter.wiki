@@ -23,7 +23,7 @@ Quadcopter/
 │
 └── drone_control_ros2_ws/                        # Hardware deployment workspace
     └── src/
-        └── drone_control 
+        └── drone_control/ 
                 └── cpp_nodes/ 
                     └──  motor_test_mavros2.cpp     
 ```
