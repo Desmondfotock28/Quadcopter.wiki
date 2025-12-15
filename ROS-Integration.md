@@ -6,7 +6,7 @@ ROS2 implementation for drone control, NMPC trajectory tracking, and system test
 
 The project uses ROS2 Humble with two main workspaces:
 1. **`nmpc_px4_ros2_ws/`** - NMPC controller for SITL simulation and development
-2. **`src/drone_control/`** - Deployment packages for Raspberry Pi hardware
+2. **`drone_control_ros2_ws/src/`** - Deployment packages for Raspberry Pi hardware
 
 ## Workspace Architecture
 
@@ -21,10 +21,11 @@ Quadcopter/
 │       ├── px4-ros2-interface-lib/     # PX4-ROS2 interface library
 │       └── 3rd_party/                  # Dependencies
 │
-└── src/                        # Hardware deployment workspace
-    └── drone_control/
-        └── cpp_nodes/
-            └── motor_test_mavros2.cpp
+└── drone_control_ros2_ws/                        # Hardware deployment workspace
+    └── src/
+        └── drone_control 
+                └── cpp_nodes/ 
+                    └──  motor_test_mavros2.cpp     
 ```
 
 ---
