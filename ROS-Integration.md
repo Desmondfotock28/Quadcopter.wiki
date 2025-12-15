@@ -94,7 +94,7 @@ Packages for deployment on the Raspberry Pi companion computer.
 ### Package Structure
 
 ```
-src/drone_control/
+drone_control_ros2_ws/src/drone_control/
 ├── CMakeLists.txt
 ├── package.xml
 └── cpp_nodes/
