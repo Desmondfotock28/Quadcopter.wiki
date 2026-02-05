@@ -7,91 +7,101 @@ Skills developed through hands-on work on the autonomous drone project.
 ### Control Systems Engineering
 
 **Mathematical Modeling**:
-- Quadcopter dynamics and state-space representation
-- NMPC optimization problem formulation
+- Quadcopter dynamics derivation (12-state nonlinear model)
+- State-space representation with Euler angles and quaternions
+- NMPC optimal control problem formulation
 
 **Algorithm Implementation**:
 - Single and multiple shooting NMPC methods
-- Python programming with CasADi and Acados
-- Active subspace optimization techniques
+- Feedback linearization for simplified MPC design
+- Disturbance observer for wind rejection
+- Active subspace optimization for dimensionality reduction
+- Python development with CasADi and Acados
 
-### Robotics Hardware Integration
+**Real-Time Optimization**:
+- Migrated from CasADi (~50ms) to Acados C code generation (<1ms)
+- Solver tuning for real-time feasibility
+- Warm-starting strategies for faster convergence
+
+### Robotics Software Development
+
+**ROS2 Development**:
+- C++ node development for real-time control
+- Custom message interfaces and launch files
+- Integration with PX4 via px4-ros2-interface-lib
+- Communication patterns (pub/sub, services)
+
+**PX4 Integration**:
+- Custom flight mode implementation
+- uORB topic handling
+- SITL simulation setup and validation
+- Coordinate frame transformations (NED/ENU, FRD/FLU)
+
+**Build Systems**:
+- CMake configuration for Acados integration
+- colcon workspace management
+- Cross-compilation considerations for RPi deployment
+
+### Hardware Integration
 
 **Flight Controller Setup**:
-- Pixhawk configuration and sensor calibration
-- MAVLink communication implementation
+- Pixhawk configuration and parameter tuning
+- Sensor calibration (IMU, magnetometer, barometer)
+- MAVLink communication via MAVROS2
 
 **System Integration**:
 - Hardware assembly and wiring
-- Power system design
-- Component mounting solutions
-
-### Software Engineering
-
-**ROS2 Development**:
-- C++ node development
-- Communication patterns and interfaces
-- Build system configuration
-
-**Programming Skills**:
-- C++ for robotics applications
-- Python for algorithm development
-- CMake and build system management
+- Power distribution design
+- Component mounting and cable management
+- Motor testing and validation sequences
 
 ### Mechanical Design & Manufacturing
 
-**Design and Fabrication**:
-- CAD modeling for functional components
-- 3D printing and material selection
-- Custom mounting plate design
+**CAD Design**:
+- Fusion 360 modeling for functional components
+- Design for 3D printability
+- Iterative prototyping (design → print → test → revise)
 
-### System Architecture
+**3D Printing**:
+- Material selection (PLA/PETG)
+- Print parameter optimization
+- Custom mounting plates for Pixhawk + RPi4B + camera
 
-**Engineering Practices**:
-- Modular system design
-- Safety considerations
-- Technical documentation
+## Challenges Overcome
 
-## Development Methodologies
+**Real-Time Performance**: CasADi prototype too slow for control loop → migrated to Acados with C code generation
 
-**Problem-Solving**:
-- Systematic debugging approaches
-- Integration testing procedures
-- Performance optimization
+**PX4 Custom Flight Mode**: Needed direct actuator control while maintaining safety features → used px4-ros2-interface-lib
 
-**Project Management**:
-- Task planning and execution
-- Documentation practices
-- Quality assurance methods
+**Coordinate Frames**: Mismatch between NED (PX4) and ENU (ROS) causing incorrect control → created utility library with explicit transformations
 
-## Skills Portfolio Summary
+**Hardware Mounting**: Off-the-shelf mounts didn't fit configuration → designed custom 3D-printed plates
 
-### Core Competencies
+## Development Approach
 
-**Control Systems**: Mathematical modeling and NMPC implementation
+**Simulation-First**: Validate algorithms in SITL before hardware testing
 
-**Robotics Integration**: Hardware-software interface design
+**Incremental Complexity**: Start simple, add features one at a time
 
-**Software Development**: ROS2 and C++ programming
+**Documentation**: Write it down while it's fresh - future debugging depends on it
 
-**Mechanical Design**: CAD modeling and 3D printing
+## Skills Summary
 
-**System Architecture**: Modular design principles
+**Control Systems**: Mathematical modeling, NMPC implementation, real-time optimization
 
-### Demonstrated Capabilities
+**Robotics Software**: ROS2, C++, PX4 integration, build systems
 
-**Multi-Disciplinary Integration**: Combining control theory, software engineering, and mechanical design
+**Hardware**: Flight controller setup, system integration, wiring
 
-**End-to-End Development**: From mathematical foundations to working hardware
-
-**Technical Documentation**: Clear communication of complex technical concepts
+**Mechanical**: CAD design, 3D printing, iterative prototyping
 
 ## Related Documentation
 
 - **[Control Theory](Control-Theory)** - Mathematical foundations developed
-- **[Hardware Setup](Hardware-Setup)** - System integration skills
-- **[ROS Integration](ROS-Integration)** - Software architecture implementation
-- **[3D Printing](3D-Printing)** - Mechanical design skills
+- **[NMPC Implementation](NMPC-Implementation)** - Algorithm details and performance
+- **[Hardware Setup](Hardware-Setup)** - System integration work
+- **[ROS Integration](ROS-Integration)** - Software architecture
+- **[3D Printing](3D-Printing)** - Mechanical design process
 
 ---
 

@@ -46,7 +46,7 @@ Complete assembly and configuration guide for the F450 autonomous quadcopter bui
 ## Wiring & Connections
 
 ### Communication Architecture
-```
+``
 ┌─────────────┐    MAVLink     ┌──────────────┐
 │   Pixhawk   │ ◄────────────► │ Raspberry Pi │
 │             │     UART       │     4B       │

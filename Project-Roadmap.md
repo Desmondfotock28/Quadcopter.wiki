@@ -2,6 +2,8 @@
 
 Development roadmap for the autonomous F450 quadcopter project, outlining current status and planned enhancements.
 
+*Last updated: November 2025*
+
 ## Project Vision
 
 **Objective**: Develop a fully autonomous quadcopter capable of navigation in GPS-denied environments, integrating advanced control systems, computer vision, and custom hardware solutions.
@@ -12,78 +14,55 @@ Development roadmap for the autonomous F450 quadcopter project, outlining curren
 
 ### Completed Components
 
-**Control System Foundation**
-- NMPC algorithm development (single and multiple shooting methods)
-- Active subspace optimization techniques for computational efficiency
+**NMPC Algorithm Development**
+- Single and multiple shooting NMPC methods (CasADi)
+- Feedback linearization MPC with disturbance observer
+- Active subspace optimization for computational efficiency
+- Acados-based implementations (5 variants):
+  - Basic NMPC with Euler angles
+  - Quaternion-based NMPC
+  - Feedback linearization MPC
+  - FBL-MPC with disturbance observer
+  - X500 platform variant
 - Mathematical modeling of quadcopter dynamics
-- Python implementation with CasADi and Acados integration
+
+**ROS2 NMPC Integration**
+- NMPC flight mode node using Acados solver
+- Reference trajectory publisher (circle, spiral, figure-8, etc.)
+- Odometry republisher node
+- Launch files with RViz visualization
+- Custom message interfaces
 
 **Hardware Integration**
 - F450 drone platform assembly with Pixhawk flight controller
 - Raspberry Pi 4B integration for high-level processing
 - Custom 3D-printed mounting solutions for clean hardware integration
 - Power system design and component mounting
+- Motor test node for hardware validation
 
-**Software Architecture Foundation**
-- ROS2 workspace setup and package structure
-- Basic communication framework with MAVROS2
-- Motor testing and validation node implementation
-- Build system configuration for cross-platform development
+**Gazebo SITL Simulation**
+- PX4 Gazebo F450 quadcopter model with camera mount variant
+- Custom airframe configurations
+- NMPC nodes connected to PX4 SITL
+- Closed-loop trajectory tracking validation
 
 ### Work in Progress
 
-**System Integration**
-- ROS2 node architecture development and testing
-- Hardware-software communication validation
-- System testing and debugging procedures
+**Intel RealSense Camera**
+- Physical mounting design
+- ROS2 driver integration
+- Basic depth data streaming
 
-**Computer Vision Preparation**
-- Intel RealSense camera integration planning
-- Sensor mounting and interface design
-- Computer vision algorithm research and preparation
+### Planned (Not Yet Implemented)
 
-**Simulation Environment**
-- Gazebo simulation setup for algorithm testing
-- Virtual environment configuration for development
+**Computer Vision** - See [Computer Vision](Computer-Vision) for detailed roadmap
+- SLAM for GPS-denied navigation
+- Object detection and tracking
+- Obstacle avoidance integration with NMPC
 
-## Planned Development Areas
-
-### Computer Vision and Navigation
-
-**SLAM Implementation**
-- Visual-Inertial SLAM for position estimation
-- Map generation and localization in GPS-denied environments
-- Integration with existing control systems
-
-**Object Detection and Avoidance**
-- Real-time obstacle detection using depth camera
-- Dynamic obstacle avoidance algorithms
-- Path planning integration with NMPC controller
-
-### Advanced Control Integration
-
-**Control Algorithm Enhancement**
-- Integration of NMPC algorithms with ROS2 architecture
-- Real-time optimization and performance tuning
-- Sensor fusion for robust state estimation
-- Machine learning techniques for adaptive control parameters
-
-**Mission Planning**
-- High-level autonomous behavior implementation
-- Waypoint navigation and mission execution
-- Safety monitoring and emergency procedures
-- Reinforcement learning for mission optimization
-
-### Testing and Validation
-
-**Simulation Validation**
-- Comprehensive testing in virtual environments
-- Algorithm performance benchmarking
-- Integration testing across all subsystems
-
-**Real-World Testing**
-- Progressive flight testing procedures
-- Performance validation and system optimization
+**Real-World Flight Testing**
+- Progressive flight test procedures
+- NMPC controller tuning on hardware
 - Safety protocols and emergency procedures
 
 ## Development Methodology
@@ -118,7 +97,9 @@ Development roadmap for the autonomous F450 quadcopter project, outlining curren
 
 - **[Hardware Setup](Hardware-Setup)** - Current hardware implementation details
 - **[Control Theory](Control-Theory)** - Mathematical foundations and algorithms
+- **[NMPC Implementation](NMPC-Implementation)** - Algorithm details and performance analysis
 - **[ROS Integration](ROS-Integration)** - Software architecture and communication
+- **[Computer Vision](Computer-Vision)** - Vision system roadmap (planned)
 - **[Learning Journey](Learning-Journey)** - Skills development and project evolution
 
 ---

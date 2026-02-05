@@ -1,5 +1,11 @@
 # Computer Vision & Autonomous Navigation
 
+> **Status: PLANNED - NOT YET IMPLEMENTED**
+>
+> This page documents the roadmap and research notes for future computer vision capabilities. The code for these features has not yet been written. See [Project Roadmap](Project-Roadmap) for current implementation status.
+
+---
+
 Roadmap and implementation plans for SLAM, object detection and vision-based autonomous navigation capabilities.
 
 ## Vision System Objectives

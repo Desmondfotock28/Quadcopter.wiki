@@ -6,15 +6,13 @@ Detailed documentation of our Nonlinear Model Predictive Control implementation 
 
 ## Implementation Overview
 
-Our NMPC implementation focuses on **trajectory tracking** and **autonomous flight capabilities** using Nonlinear Model Predictive Control (NMPC), feedback linearisation and active subspace optimization techniques. The implementation demonstrates progression from basic single/multiple shooting to advanced optimization strategies.
+Our NMPC-based framework focuses on **trajectory tracking** and **autonomous flight capabilities**, incorporating feedback linearisation and active subspace optimization techniques to advance beyond standard shooting methods.
 
 ### Key Features
 - **Feedback linearisation**: Different transformation approaches
 - **Active Subspace Optimization**: Dimension reduction for improved efficiency
 - **Real-time Performance**: Optimized for embedded deployment
 - **Trajectory Tracking**: Complex 3D path following capabilities
-
-
 
 
 ## Algorithm  Variants
@@ -65,64 +63,11 @@ Our NMPC implementation focuses on **trajectory tracking** and **autonomous flig
 
 ### Trajectory Generation
 
-We implement several types of reference trajectories to evaluate the system's performance:
+Reference trajectories are used to evaluate controller performance, including step responses, circular paths, and time-varying yaw trajectories. For mathematical formulations, see [Control Theory - Trajectory Design](Control-Theory#trajectory-design).
 
-**1. Linear trajectories**:
+### Cost Function & Problem Formulation
 
-The first simulation tests the system's response to step inputs in all four trajectory dimensions. The setpoints for Test #1 were:  
-```math
-\mathbf{x}_\text{ref} =
-\left\{
-\begin{array}{l}
-x_c = 1\,\mathrm{m} \\
-y_c = 1\,\mathrm{m} \\
-z_c = 1\,\mathrm{m} \\
-\psi_c = 60^\circ
-\end{array}
-\right.
-```
-**2. Circular Trajectories**: 
- 
-The system was also tested on trajectories that vary over time, such as a circular path. This trajectory is defined as:
-```math
-\mathbf{x}_\text{ref}^\text{circular} =
-\left\{
-\begin{array}{l}
-x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
-y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
-z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t 
-\end{array}
-\right.
-```
-**3. Circular Trajectories type 2**: 
-
-The system is additionally tested on circular trajectories with a **time-varying yaw angle**. This allows evaluating the controller’s ability to track both position and orientation over time. The trajectory is defined as:
-
-```math
-\mathbf{x}_\text{ref}^\text{circular2} =
-\begin{cases}
-x_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t - \frac{\pi}{2}\right) \\
-y_c(t) = 0.5 \, \sin\left(2 \pi \cdot 0.05 \, t \right) \\
-z_c(t) = 0.05 \, t \\
-\psi_c(t) = 50 \, t
-\end{cases}
-```
-
-### Cost Function Design
-
-In this work, the design of the cost function is central to the performance of the NMPC controller. The cost function penalizes deviations from the reference trajectory and excessive control effort over the prediction horizon.
-
-For a prediction horizon $\(t \in [t_0, t_f]\)$, the continuous-time cost function is defined as:
-```math
-J = \int_{t_0}^{t_f} \Big[ (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t))^\top Q (\mathbf{x}(t) - \mathbf{x}_{\text{ref}}(t)) + (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t))^\top R (\mathbf{u}(t) - \mathbf{u}_{\text{ref}}(t)) \Big] \, dt + (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))^\top S (\mathbf{x}(t_f) - \mathbf{x}_{\text{ref}}(t_f))
-
-```
-where:
-- $x(t)$ is the system state vector
-- $u(t)$ is the control input vector
-- $x_{ref}(t)$ and $u_{ref}(t)$ are the reference state and input trajectories
-- $Q$ and $R$ are weighting matrices for state and input tracking
-- $S$ is the terminal state weight matrix at the end of the horizon
+The NMPC cost function penalizes tracking errors and control effort. For the mathematical formulation and optimal control problem details, see [Control Theory - Optimal Control Formulations](Control-Theory#optimal-control-formulations).
 
 ### Constraint Handling
 
@@ -162,7 +107,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | AS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01diag(1,1,1,1), S = 40I                                    
 
 
-## Performance Analysis
+## Performance Analysis (numerical validation, RMSE, errors, constraints)
 
 *Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code, while AS-NMPC results were obtained using a standalone custom C++ code with CasADi.*  
 
@@ -215,7 +160,7 @@ disturbance.</b>
 | AS-NMPC  | …     | …             | …              | …              |
 
 
-### FL-MPC Tracking Controllers tracking controller with Disturbance Observer (FL-MPC-DOB)
+### FL-MPC Tracking Controllers with Disturbance Observer (FL-MPC-DOB)
 **1. The quadrotor tracking**:
 <p align="center">
   <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
@@ -262,18 +207,20 @@ This can be achieved by inverting the feedback linearization control law, $V = \
 disturbance.</b>
 </p>
 
-## Testing & Validation
+## Testing and Validation of Designed Controllers
 
-### Simulation Environment
-<!--- Simulation setup screenshots --->
+### Software-in-the-Loop (SIL) Validation
 
-**Test Scenarios**:
-1. **Circular trajectory tracking**: Constant radius, varying altitude
-2. **Aggressive maneuvers**: Step inputs, rapid direction changes  
-3. **Disturbance rejection**: Wind gusts, parameter uncertainties
-4. **Computational stress tests**: Real-time performance validation
+After validating the controllers through numerical simulation and performance analysis, the next step is to assess their behavior in a more realistic environment using ROS2 and Gazebo with PX4 SITL.
 
-### Validation Methodology
+For complete SITL setup instructions, requirements, and installation steps, see [ROS Integration - SITL Simulation Setup](ROS-Integration#sitl-simulation-setup).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Desmondfotock28/Quadcopter/main/nmpc_px4_ros2_ws/src/media/nmpc_px4_ros2_clip.gif"
+       alt="Simulation GIF" width="800"/><br>
+  <b>NMPC closed-loop trajectories with PX4 and ROS2.</b>
+</p>
+
 
 ## Implementation Challenges & Solutions
 
