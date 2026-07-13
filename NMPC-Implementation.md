@@ -6,11 +6,10 @@ Detailed documentation of our Nonlinear Model Predictive Control implementation 
 
 ## Implementation Overview
 
-Our NMPC-based framework focuses on **trajectory tracking** and **autonomous flight capabilities**, incorporating feedback linearisation and active subspace optimization techniques to advance beyond standard shooting methods.
+Our NMPC-based framework focuses on **trajectory tracking** and **autonomous flight capabilities**, incorporating feedback linearisation techniques to advance beyond standard shooting methods.
 
 ### Key Features
 - **Feedback linearisation**: Different transformation approaches
-- **Active Subspace Optimization**: Dimension reduction for improved efficiency
 - **Real-time Performance**: Optimized for embedded deployment
 - **Trajectory Tracking**: Complex 3D path following capabilities
 
@@ -44,22 +43,6 @@ Our NMPC-based framework focuses on **trajectory tracking** and **autonomous fli
 - Transforms the nonlinear system dynamics into an equivalent linear input–output model via feedback  
 - Designs a virtual control law in the linearized space   
 - Maps the virtual control inputs back to the original nonlinear inputs through the inverse transformation  
-
-### 3. NMPC in Active Subspace (AS-NMPC)<sup>[[3]](#references--resources)</sup>
-
-**Characteristics**:
-
-- **Concept**: Identify and exploit low-dimensional structure in the input space to accelerate optimization
-- **Variables**: Active inputs corresponding to the most influential directions
-- **Advantages**: Reduced optimization complexity, focuses computation on the most critical control directions
-- **Disadvantages**: Possible degradation in closed-loop performance due to neglected directions
-
-**Key Implementation Details**:
-- Performs sensitivity analysis or gradient-based decomposition to identify the most influential directions in the input space  
-- Projects the high-dimensional control inputs onto a lower-dimensional active subspace for optimization  
-- Solves the reduced-dimension optimal control problem, then maps the solution back to the full input space
-- Requires periodic update of the inactive subspace (use the concept of warm-starting) for each MPC loop   
-
 
 ### Trajectory Generation
 
@@ -125,12 +108,11 @@ We consider the general **finite-horizon continuous-time optimal control problem
 |------------------------------|---------------------|--------------------|------------------------------------------------------------------------------
 | MS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1diag(1,1,1,1), S = 40I                                 
 | FL-MPC                       | 10                  | 0.1 s             | Q = diag(10,2,2,2,10,2,2,2,10,2,2,2,10,10), R = diag(1,1,1,1), S = 10Q 
-| AS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.01diag(1,1,1,1), S = 40I                                    
 
 
 ## Performance Analysis (numerical validation, RMSE, errors, constraints)
 
-*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code, while AS-NMPC results were obtained using a standalone custom C++ code with CasADi.*  
+*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code.*  
 
 ### Computational Performance with constant wind disturbance 
 
@@ -142,7 +124,6 @@ Where :
 |----------|--------|----------------|------------|--------------|
 | MS-NMPC  | SQP    | 18.8ms            | 400        | ~5MB          |
 | FL-MPC  |  SQP     | 0.48ms            | 400        | ~5MB          |
-| AS-NMPC  | IPOPT   | ...            | ...        | ...          |
 
 
 ### Tracking Performance with constant wind disturbance 
@@ -178,7 +159,6 @@ disturbance.</b>
 |----------|-------|---------------|----------------|----------------|
 | MS-NMPC  | 0.143 | 0.185         | 0.139          | 0.031          |
 | FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
-| AS-NMPC  | …     | …             | …              | …              |
 
 
 ### FL-MPC Tracking Controllers with Disturbance Observer (FL-MPC-DOB)
@@ -283,8 +263,6 @@ For complete SITL setup instructions, requirements, and installation steps, see 
 - **CasADi Framework**: [Symbolic computation for optimization](https://casadi.org/)
 - **Multiple Shooting Methods**: Bock & Plitt (1984).
 - **Feedback Linearisation**: Cai, Z., Zhang, S., & Jing, X. (2021). Model Predictive Controller for Quadcopter: Trajectory Tracking Based on Feedback Linearization.
-- **Active Subspace Methods**: Pan, G., & Faulwasser, T. (2023). NMPC in Active Subspaces: Dimensionality Reduction with Recursive Feasibility Guarantees.
-- **Master Thesis**: Fomelack, D. F. (2024). Dimensionality Reduction in Reinforcement Learning. [See Master Thesis](https://github.com/Desmondfotock28/Quadcopter/blob/main/documents/DesmondFotock_master_thesis.pdf)
 
 ---
 

@@ -15,7 +15,6 @@ Skills developed through hands-on work on the autonomous drone project.
 - Single and multiple shooting NMPC methods
 - Feedback linearization for simplified MPC design
 - Disturbance observer for wind rejection
-- Active subspace optimization for dimensionality reduction
 - Python development with CasADi and Acados
 
 **Real-Time Optimization**:

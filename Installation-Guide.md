@@ -35,9 +35,6 @@ python Multiple_Single_shooting/single_shooting_nmpc.py
 
 # Test multiple shooting NMPC
 python Multiple_Single_shooting/multiple_shooting_nmpc.py
-
-# Test active subspace methods
-python active_subspace/single_shooting_active_subspace.py
 ```
 
 These are standalone Python scripts for algorithm development - they don't connect to any hardware.

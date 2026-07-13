@@ -17,7 +17,6 @@ Development roadmap for the autonomous F450 quadcopter project, outlining curren
 **NMPC Algorithm Development**
 - Single and multiple shooting NMPC methods (CasADi)
 - Feedback linearization MPC with disturbance observer
-- Active subspace optimization for computational efficiency
 - Acados-based implementations (5 variants):
   - Basic NMPC with Euler angles
   - Quaternion-based NMPC
