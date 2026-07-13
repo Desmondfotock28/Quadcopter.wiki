@@ -102,22 +102,22 @@ We consider the general **finite-horizon continuous-time optimal control problem
 - $\mathcal{U}$ and $\mathcal{X}$ denote admissible input and state sets,
 - $d(t)$ additive disturbance to the system.
 
- ### Parameters for MPC Algorithm Variants
+### Parameters for MPC Algorithm Variants
 
-| MPC Variant                  | Control Horizon (N) | Sampling Time (Ts) | Weights (Q, R, S)                                                                                          
-|------------------------------|---------------------|--------------------|------------------------------------------------------------------------------
-| MS-NMPC                      | 10                  | 0.1 s             | Q = diag(40,40,50,5,5,5,2,2,2,1,1,1), R =0.1diag(1,1,1,1), S = 40I                                 
-| FL-MPC                       | 10                  | 0.1 s             | Q = diag(10,2,2,2,10,2,2,2,10,2,2,2,10,10), R = diag(1,1,1,1), S = 10Q 
+| MPC Variant | Control Horizon (N) | Sampling Time (Ts) | Weights (Q, R, S) |
+|-------------|---------------------|--------------------|-------------------|
+| MS-NMPC | 10 | 0.1 s | $Q = \mathrm{diag}(40,40,50,5,5,5,2,2,2,1,1,1)$, $R = 0.1\mathrm{diag}(1,1,1,1)$, $S = Q$ |
+| FL-MPC | 10 | 0.1 s | $Q = \mathrm{diag}(40,2,2,2,40,2,2,2,50,2,2,2,5,1)$, $R = 0.01I_{nv}$, $S = 10Q$ |
 
+## Testing and Validation of Designed Controllers
 
-## Performance Analysis (numerical validation, RMSE, errors, constraints)
+### HIL (Hardware in the Loop)
 
-*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2). Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories. All computational performance results were obtained on a virtual machine running Ubuntu, configured with 4 vCPUs @ 2.1 GHz and 8 GB RAM. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code.*  
+#### Performance Analysis (HIL validation, RMSE, errors, constraints)
 
-### Computational Performance with constant wind disturbance 
+*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2) using a hardware-in-the-loop setup on the Raspberry Pi 4B. Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories with the same solver configuration. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code running on the Raspberry Pi 4B.*  
 
-Where : 
-         $d_{wx} = 0.12m/s^2$ ; $d_{wy} = -0.08m/s^2$; $d_{wz} = 0.05m/s^2$
+##### Computational Performance
 
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
@@ -126,25 +126,23 @@ Where :
 | FL-MPC  |  SQP     | 0.48ms            | 400        | ~5MB          |
 
 
-### Tracking Performance with constant wind disturbance 
+##### Tracking Performance
   
 
-#### MS-NMPC and FL-MPC Tracking Controllers  
+###### MS-NMPC and FL-MPC Tracking Controllers  
   **1. The quadrotor tracking**: 
 <p align="center">
   <img src="assets/trajectory_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories with constant wind
-disturbance in 3D space.</b>
+  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories in 3D space.</b>
 </p>
 
  **2. Position tracking**: 
 <p align="center">
   <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories with constant wind
-disturbance.</b>
+  <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories.</b>
 </p>
 
-### Metrics:
+##### Metrics:
  **1. RMSE**: 
 ```math
 \text{RMSE} \;=\; \sqrt{\frac{1}{N} \sum_{i=1}^{N} 
@@ -161,54 +159,47 @@ disturbance.</b>
 | FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
 
 
-### FL-MPC Tracking Controllers with Disturbance Observer (FL-MPC-DOB)
+##### FL-MPC Tracking Controller
 **1. The quadrotor tracking**:
 <p align="center">
   <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.2: FL-MPC-DOB closed-loop position trajectories with constant wind
-disturbance in 3D space.</b>
+  <b> Simulation No.2: FL-MPC closed-loop position trajectories in 3D space.</b>
 </p> 
 
  **2. Position tracking**:
 <p align="center">
   <img src="assets/xyz_subplots_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.2: FL-MPC-DOB closed-loop position trajectories with constant wind
-disturbance.</b>
+  <b> Simulation No.2: FL-MPC closed-loop position trajectories.</b>
 </p>
 
-### Summary
+##### Summary
 
 | Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] | Solver Time [ms] | Memory Usage [MB] |
 |----------|-------|---------------|----------------|----------------|------------------|-------------------|
 | FL-MPC  | 0.143 | 0.185         | 0.139          | 0.031          | 0.48             |  ~5                |
-| FL-MPC-DOB   | 0.0878 | 0.556         | 0.0584        | 0.0655          | 0.18                | ~5                 |
+| FL-MPC   | 0.0878 | 0.556         | 0.0584        | 0.0655          | 0.18                | ~5                 |
 
-### Optimal closed-loop control trajectories 
+##### Optimal closed-loop control trajectories 
 
-  **1. Optimal closed-loop virtual controls with FBL-MPC-DOB**: 
+  **1. Optimal closed-loop virtual controls with FL-MPC**: 
 <p align="center">
   <img src="assets/virtual_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.3: FL-MPC-DOB closed-loop virtual control trajectories with constant wind
-disturbance.</b>
+  <b> Simulation No.3: FL-MPC closed-loop virtual control trajectories.</b>
 </p>
 
 **2. Optimal closed-loop controls with MS-NMPC**: 
 <p align="center">
   <img src="assets/nmpc_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.3: MS-MNPC closed-loop control trajectories with constant wind
-disturbance.</b>
+  <b> Simulation No.3: MS-MNPC closed-loop control trajectories.</b>
 </p>
 
-### Inverse transformation of virtual control inputs to original actuator force commands
+##### Inverse transformation of virtual control inputs to original actuator force commands
 This can be achieved by inverting the feedback linearization control law, $V = \alpha(X) + \beta(X)U$, to solve for the original control input $U$, where $\alpha$ and $\beta$ are vectors and matrices of appropriate dimensions. The obtained $U$ is then mapped to the actual per-motor thrust force commands using the mixing matrices. For a more detailed theoretical discussion, see the references on feedback linearization MPC (FL-MPC).
 
 <p align="center">
   <img src="assets/combine_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.4: MS-MNPC and FL-MPC closed-loop control trajectories with constant wind
-disturbance.</b>
+  <b> Simulation No.4: MS-MNPC and FL-MPC closed-loop control trajectories.</b>
 </p>
-
-## Testing and Validation of Designed Controllers
 
 ### Software-in-the-Loop (SIL) Validation
 
