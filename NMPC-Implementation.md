@@ -115,7 +115,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 #### Performance Analysis (HIL validation, RMSE, errors, constraints)
 
-*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2) using a hardware-in-the-loop setup on the Raspberry Pi 4B. Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories with the same solver configuration. MS-NMPC and FL-NMPC results were obtained using the acados-generated C-code running on the Raspberry Pi 4B.*  
+*Note: Performance analysis is reported for a single representative trajectory (Trajectory #2) using a hardware-in-the-loop setup on the Raspberry Pi 4B. Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories with the same solver configuration. MS-NMPC and FL-MPC results were obtained using the acados-generated C-code running on the Raspberry Pi 4B.*  
 
 ##### Computational Performance
 
