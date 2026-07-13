@@ -226,7 +226,7 @@ A_x & 0 & 0 \\
 
 where $A_x$, $A_y$, and $A_z$ are the drag force coefficients for velocities in the corresponding directions of the inertial frame.
 
-### Quaternions Dynamics 
+### QUATERNION MODELING
 
 ## State-Space Representation
 
