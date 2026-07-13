@@ -226,6 +226,8 @@ A_x & 0 & 0 \\
 
 where $A_x$, $A_y$, and $A_z$ are the drag force coefficients for velocities in the corresponding directions of the inertial frame.
 
+### Quaternions Dynamics 
+
 ## State-Space Representation
 
 ### State Equations
@@ -250,8 +252,6 @@ T_1 & T_2 & T_3 & T_4
 \end{bmatrix}^T
 ```
 
-
-### Quaternions Dynamics 
 
 
 ## Optimal Control Formulations
