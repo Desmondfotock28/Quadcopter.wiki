@@ -122,8 +122,8 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
 |----------|--------|----------------|------------|--------------|
-| MS-NMPC  | SQP    | 18.8ms            | 400        | ~5MB          |
-| FL-MPC  |  SQP     | 0.48ms            | 400        | ~5MB          |
+| MS-NMPC  | SQP    | 1.17ms         | 401        | 4.01MB       |
+| FL-MPC   | SQP    | 0.91ms         | 401        | 3.74MB       |
 
 
 ##### Tracking Performance
@@ -230,10 +230,8 @@ For complete SITL setup instructions, requirements, and installation steps, see 
 ## Future Improvements
 
 ### Planned Enhancements
-- [ ] **Adaptive horizon**: Dynamic prediction horizon based on flight conditions
 - [ ] **Robust NMPC**: Handling model uncertainties and disturbances
 - [ ] **Advanced warm starting**: Extend and tune solver initialization across all controller variants for better convergence
-- [ ] **GPU acceleration**: Parallel optimization for faster solve times
 
 ### Integration Roadmap
 - [ ] **Real-world NMPC flight testing**: Validate the existing ROS2/PX4 NMPC integration on hardware
