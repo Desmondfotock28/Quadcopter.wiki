@@ -240,13 +240,13 @@ For complete SITL setup instructions, requirements, and installation steps, see 
 ### Planned Enhancements
 - [ ] **Adaptive horizon**: Dynamic prediction horizon based on flight conditions
 - [ ] **Robust NMPC**: Handling model uncertainties and disturbances
-- [ ] **Warm starting**: Improved initialization for better convergence
+- [ ] **Advanced warm starting**: Extend and tune solver initialization across all controller variants for better convergence
 - [ ] **GPU acceleration**: Parallel optimization for faster solve times
 
 ### Integration Roadmap
-- [ ] **ROS integration**: Real-time communication with flight controller
-- [ ] **Hardware deployment**: Embedded implementation on Raspberry Pi
-- [ ] **Sensor fusion**: Integration with IMU, GPS, vision sensors
+- [ ] **Real-world NMPC flight testing**: Validate the existing ROS2/PX4 NMPC integration on hardware
+- [ ] **Embedded NMPC deployment**: Port and benchmark the Acados-based NMPC controller on the Raspberry Pi flight stack
+- [ ] **Vision-aware sensor fusion**: Integrate RealSense/VIO or SLAM outputs with PX4 odometry and the NMPC reference pipeline
 - [ ] **Safety constraints**: Emergency constraints and fail-safe behaviors
 
 ## Related Documentation

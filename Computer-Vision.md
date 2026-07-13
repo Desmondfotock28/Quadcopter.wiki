@@ -294,7 +294,7 @@ Vision System ROS Nodes:
 - [ ] RealSense camera integration and calibration
 - [ ] ORB-SLAM3 implementation and tuning
 - [ ] Basic obstacle detection using depth data
-- [ ] ROS integration with existing control system
+- [ ] Vision ROS integration with the existing control system
 
 ### Phase 2: Advanced Navigation
 - [ ] Dense mapping and 3D reconstruction
