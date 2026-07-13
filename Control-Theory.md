@@ -250,6 +250,10 @@ T_1 & T_2 & T_3 & T_4
 \end{bmatrix}^T
 ```
 
+
+### Quaternions Dynamics 
+
+
 ## Optimal Control Formulations
 Optimal control is a mathematical framework for determining control actions that minimize  a given performance criterion while satisfying system dynamics and constraints. It provides a unified way to incorporate hard and soft constraints, desired set points, and system action reaction behaviour within common boundary conditions. This approach is particularly well suited for complex, dynamic systems such as quadcopters, where precise performance and constraint handling are essential
 
