@@ -138,7 +138,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
  **2. Position tracking**: 
 <p align="center">
-  <img src="assets/xyz_subplots.svg" alt="Closed_loop trajectories" width="800"/><br>
+  <img src="assets/ms_nmpc_fl_mpc_position_tracking_rpi.svg" alt="Closed_loop trajectories" width="800"/><br>
   <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories.</b>
 </p>
 
