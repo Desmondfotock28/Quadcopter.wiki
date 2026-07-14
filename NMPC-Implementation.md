@@ -132,7 +132,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 ###### MS-NMPC and FL-MPC Tracking Controllers  
   **1. The quadrotor tracking**: 
 <p align="center">
-  <img src="assets/ms_nmpc_fl_mpc_closed_loop_3d_rpi.png" alt="Closed_loop trajectories" width="800"/><br>
+  <img src="assets/ms_nmpc_fl_mpc_closed_loop_3d_rpi.svg" alt="Closed_loop trajectories" width="800"/><br>
   <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories in 3D space.</b>
 </p>
 
