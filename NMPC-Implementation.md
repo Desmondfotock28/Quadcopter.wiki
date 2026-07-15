@@ -113,11 +113,11 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ### HIL (Hardware in the Loop)
 
-#### Performance Analysis (HIL validation, RMSE, errors, constraints)
+### Performance Analysis (HIL validation, RMSE, errors, constraints)
 
 *Note: Performance analysis is reported for a single representative trajectory (Trajectory #2) using a hardware-in-the-loop setup on the Raspberry Pi 4B. Usage is largely determined by the controller structure and horizon length, so results are expected to generalize across other trajectories with the same solver configuration. MS-NMPC and FL-MPC results were obtained using the acados-generated C-code running on the Raspberry Pi 4B.*  
 
-##### Computational Performance
+### Computational Performance
 
 
 | Scheme   | Solver | Avg. Solve Time | Iterations | Memory Usage |
@@ -126,10 +126,10 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | FL-MPC   | SQP    | 0.91ms         | 401        | 3.74MB       |
 
 
-##### Tracking Performance
+### Tracking Performance
   
 
-###### MS-NMPC and FL-MPC Tracking Controllers  
+##### MS-NMPC and FL-MPC Tracking Controllers  
   **1. The quadrotor tracking**: 
 <p align="center">
   <img src="assets/ms_nmpc_fl_mpc_closed_loop_3d_rpi.svg" alt="Closed_loop trajectories" width="800"/><br>
@@ -142,7 +142,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
   <b> Simulation No.1: MS-NMPC and FL-MPC closed-loop position trajectories.</b>
 </p>
 
-##### Metrics:
+#### Metrics:
  **1. RMSE**: 
 ```math
 \text{RMSE} \;=\; \sqrt{\frac{1}{N} \sum_{i=1}^{N} 
@@ -158,14 +158,9 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | MS-NMPC  | 0.143 | 0.185         | 0.139          | 0.031          |
 | FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
 
-##### Summary
 
-| Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] | Solver Time [ms] | Memory Usage [MB] |
-|----------|-------|---------------|----------------|----------------|------------------|-------------------|
-| FL-MPC  | 0.143 | 0.185         | 0.139          | 0.031          | 0.48             |  ~5                |
-| FL-MPC   | 0.0878 | 0.556         | 0.0584        | 0.0655          | 0.18                | ~5                 |
 
-##### Optimal closed-loop control trajectories 
+### Optimal closed-loop control trajectories 
 
   **1. Optimal closed-loop virtual controls with FL-MPC**: 
 <p align="center">
