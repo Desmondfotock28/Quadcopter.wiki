@@ -174,14 +174,6 @@ We consider the general **finite-horizon continuous-time optimal control problem
   <b> Simulation No.3: MS-MNPC closed-loop control trajectories.</b>
 </p>
 
-##### Inverse transformation of virtual control inputs to original actuator force commands
-This can be achieved by inverting the feedback linearization control law, $V = \alpha(X) + \beta(X)U$, to solve for the original control input $U$, where $\alpha$ and $\beta$ are vectors and matrices of appropriate dimensions. The obtained $U$ is then mapped to the actual per-motor thrust force commands using the mixing matrices. For a more detailed theoretical discussion, see the references on feedback linearization MPC (FL-MPC).
-
-<p align="center">
-  <img src="assets/combine_controls_plot.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.4: MS-MNPC and FL-MPC closed-loop control trajectories.</b>
-</p>
-
 ### Software-in-the-Loop (SIL) Validation
 
 After validating the controllers through numerical simulation and performance analysis, the next step is to assess their behavior in a more realistic environment using ROS2 and Gazebo with PX4 SITL.
