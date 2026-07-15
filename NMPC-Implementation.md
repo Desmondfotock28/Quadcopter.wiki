@@ -158,20 +158,6 @@ We consider the general **finite-horizon continuous-time optimal control problem
 | MS-NMPC  | 0.143 | 0.185         | 0.139          | 0.031          |
 | FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
 
-
-##### FL-MPC Tracking Controller
-**1. The quadrotor tracking**:
-<p align="center">
-  <img src="assets/trajectory_plot_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.2: FL-MPC closed-loop position trajectories in 3D space.</b>
-</p> 
-
- **2. Position tracking**:
-<p align="center">
-  <img src="assets/xyz_subplots_dob.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.2: FL-MPC closed-loop position trajectories.</b>
-</p>
-
 ##### Summary
 
 | Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] | Solver Time [ms] | Memory Usage [MB] |
