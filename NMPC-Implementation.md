@@ -155,8 +155,8 @@ We consider the general **finite-horizon continuous-time optimal control problem
 ```
 | Scheme   | RMSE  | Max Error [m] | Mean Error [m] | Std. Error [m] |
 |----------|-------|---------------|----------------|----------------|
-| MS-NMPC  | 0.143 | 0.185         | 0.139          | 0.031          |
-| FL-MPC   | 0.124 | 0.556         | 0.110          | 0.057          |
+| MS-NMPC  | 0.131 | 0.237         | 0.127          | 0.029          |
+| FL-MPC   | 0.081 | 0.545         | 0.058          | 0.057          |
 
 
 
