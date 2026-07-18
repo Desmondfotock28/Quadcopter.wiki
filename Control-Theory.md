@@ -494,7 +494,7 @@ Time-varying trajectory following a circular path:
 \begin{array}{l}
 x_c(t) = \sin\left(\frac{\pi t}{10}\right) \\
 y_c(t) = \cos\left(\frac{\pi t}{10}\right) - 1.0 \\
-z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t
+z_c(t) = \sin\left(\frac{\pi t}{10}\right) + t + 1
 \end{array}
 \right.
 ```
