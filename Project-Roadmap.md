@@ -51,12 +51,13 @@ Development roadmap for the autonomous F450 quadcopter project, outlining curren
 - Physical mounting design
 - ROS2 driver integration
 - Basic depth data streaming
+- Gazebo Classic D415 simulation with RGB and aligned depth topics
+- Vision-based PX4 offboard alignment controller
 
 ### Planned (Not Yet Implemented)
 
 **Computer Vision** - See [Computer Vision](Computer-Vision) for detailed roadmap
 - SLAM for GPS-denied navigation
-- Object detection and tracking
 - Obstacle avoidance integration with NMPC
 
 **Real-World Flight Testing**
@@ -98,7 +99,7 @@ Development roadmap for the autonomous F450 quadcopter project, outlining curren
 - **[Control Theory](Control-Theory)** - Mathematical foundations and algorithms
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm details and performance analysis
 - **[ROS Integration](ROS-Integration)** - Software architecture and communication
-- **[Computer Vision](Computer-Vision)** - Vision system roadmap (planned)
+- **[Computer Vision](Computer-Vision)** - RealSense SIL integration and vision system roadmap
 - **[Learning Journey](Learning-Journey)** - Skills development and project evolution
 
 ---

@@ -10,7 +10,7 @@ Welcome to the technical documentation wiki for the autonomous F450 quadcopter p
 | ROS2 Integration | Implemented |
 | Hardware Assembly | Implemented |
 | Gazebo Simulation | Implemented |
-| Computer Vision | Planned |
+| Computer Vision | In Progress |
 
 ## Navigation
 
@@ -26,7 +26,7 @@ Welcome to the technical documentation wiki for the autonomous F450 quadcopter p
 - **[NMPC Implementation](NMPC-Implementation)** - Algorithm details, code structure, and optimization techniques
 
 ### System Integration
-- **[Computer Vision](Computer-Vision)** - SLAM algorithms, sensor fusion, and perception pipeline details *(Planned)*
+- **[Computer Vision](Computer-Vision)** - RealSense SIL object detection, SLAM roadmap, sensor fusion, and perception pipeline details
 - **[ROS Integration](ROS-Integration)** - Node architecture, message definitions, and communication protocols
 
 ### Validation & Analysis
