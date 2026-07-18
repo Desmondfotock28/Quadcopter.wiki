@@ -402,12 +402,8 @@ The nonlinear state-space dynamics combine translational and rotational dynamics
 
 with state vector and control inputs:
 ```math
-\mathrm{x} = 
-\begin{bmatrix}
-x & y & z & \dot{x} & \dot{y} & \dot{z} & \phi & \theta & \psi & p & q & r
-\end{bmatrix}^T 
+\mathbf{x} = \begin{bmatrix} x & y & z & \dot{x} & \dot{y} & \dot{z} & q_w & q_x & q_y & q_z & p & q & r \end{bmatrix}^{T}
 ```
-
 ```math
 \mathbf{u} = 
 \begin{bmatrix}
