@@ -345,10 +345,52 @@ commander land
 
 ### Simulation Video
 
-<!-- Upload the RealSense D415 Gazebo Classic object detection simulation video here. -->
+<p align="center">
+  <img src="2026-07-2413-38-53-ezgif.com-video-to-gif-converter.gif"
+       alt="RealSense D415 Gazebo Classic object detection simulation" width="800"/><br>
+  <b>RealSense D415 Gazebo Classic object detection and PX4 offboard visual alignment.</b>
+</p>
 
 
 ## SLAM Implementation
+
+### Initial RGB-D SLAM Implementation
+
+The first SLAM implementation step uses **RTAB-Map RGB-D SLAM** in Gazebo Classic. This is the practical starting point because the simulated RealSense D415 already publishes synchronized RGB, aligned depth, and camera info topics.
+
+Implemented ROS2 launch file:
+
+```text
+ros2_realsense_ws/src/my_drone_vision/launch/realsense_rtabmap_slam.launch.py
+```
+
+The launch file starts:
+
+- `rtabmap_sync/rgbd_sync`
+- `rtabmap_odom/rgbd_odometry`
+- `rtabmap_slam/rtabmap`
+- `rtabmap_viz/rtabmap_viz`
+
+Default SLAM input topics:
+
+```text
+RGB image:       /camera/color/image_raw
+Depth image:     /camera/aligned_depth_to_color/image_raw
+Camera info:     /camera/color/camera_info
+RGB-D sync:      /rtabmap/rgbd_image
+Odometry:        /rtabmap/odom
+Database:        ~/.ros/rtabmap_f450_realsense.db
+```
+
+Run command:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/Quadcopter/ros2_realsense_ws/install/setup.bash
+ros2 launch my_drone_vision realsense_rtabmap_slam.launch.py
+```
+
+This phase validates mapping and visual odometry in simulation before feeding SLAM odometry into PX4 or the NMPC control pipeline.
 
 ### Visual-Inertial SLAM Architecture
 <p align="center">
