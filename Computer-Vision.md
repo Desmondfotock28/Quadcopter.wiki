@@ -354,6 +354,10 @@ commander land
 
 ## SLAM Implementation
 
+> **Status: UNDER DEVELOPMENT**
+>
+> Initial RTAB-Map RGB-D SLAM integration has been added for simulation testing. Full SLAM-to-PX4/NMPC integration is still under development.
+
 ### Initial RGB-D SLAM Implementation
 
 The first SLAM implementation step uses **RTAB-Map RGB-D SLAM** in Gazebo Classic. This is the practical starting point because the simulated RealSense D415 already publishes synchronized RGB, aligned depth, and camera info topics.
@@ -418,6 +422,10 @@ This phase validates mapping and visual odometry in simulation before feeding SL
 
 
 ## Obstacle Detection & Avoidance
+
+> **Status: UNDER DEVELOPMENT**
+>
+> Obstacle detection and avoidance are planned for the next perception-control integration phase. The current implementation focuses on camera simulation, target detection, visual alignment, and initial RGB-D SLAM testing.
 
 ### Real-time Obstacle Detection
 <p align="center">
