@@ -167,11 +167,10 @@ Do not use `scripts/run_mavros2_motor_test.sh` until its shell escaping and shut
 
 The hardware test confirms that MAVROS2 can command the Pixhawk and that the motors respond to the timed sequence.
 
-<video src="motor_test.mp4" controls width="800">
-  Motor test outcome video: motor_test.mp4
-</video>
-
-[Open motor test video](motor_test.mp4)
+<p align="center">
+  <img src="motor_test.gif" alt="Motor test outcome" width="420"/><br>
+  <b>Motor test outcome on the hardware platform, trimmed to the active test sequence.</b>
+</p>
 
 ---
 
