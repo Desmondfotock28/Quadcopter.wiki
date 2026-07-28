@@ -163,6 +163,16 @@ ros2 run drone_control motor_test_mavros2
 
 Do not use `scripts/run_mavros2_motor_test.sh` until its shell escaping and shutdown behavior have been verified.
 
+### Motor Test Outcome
+
+The hardware test confirms that MAVROS2 can command the Pixhawk and that the motors respond to the timed sequence.
+
+<video src="motor_test.mp4" controls width="800">
+  Motor test outcome video: motor_test.mp4
+</video>
+
+[Open motor test video](motor_test.mp4)
+
 ---
 
 ## SITL Simulation Setup
