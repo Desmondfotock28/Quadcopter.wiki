@@ -103,13 +103,14 @@ drone_control_ros2_ws/src/drone_control/
 
 ### Motor Test Node
 
-A C++ ROS2 node that validates the communication chain and tests motor control through a timed sequence.
+A C++ ROS2 node that validates the Raspberry Pi -> MAVROS2 -> Pixhawk -> motor communication chain through a timed motor sequence.
 
 **Functionality:**
 - Establishes connection with flight controller
-- Executes automated test sequence
-- Implements safety features and timeouts
-- Provides system status feedback
+- Runs each motor for a 10 second test interval
+- Drops to minimum throttle for 0.5 seconds before disarming
+- Implements safety timeouts and a controlled shutdown sequence
+- Provides connection and test status feedback
 
 **Architecture:**
 - **Publishers** for sending control commands
@@ -119,16 +120,48 @@ A C++ ROS2 node that validates the communication chain and tests motor control t
 
 ### Building and Running
 
+Run these commands on the Raspberry Pi from the hardware deployment workspace:
+
 ```bash
+cd ~/Quadcopter/drone_control_ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select drone_control
 source install/setup.bash
 ```
 
-Helper scripts are provided in `scripts/` folder:
-- `scripts/start_mavros2.sh` - Launch MAVROS2 connection
-- `scripts/run_mavros2_motor_test.sh` - Run motor test
-- `scripts/stop_mavros2.sh` - Cleanup
+Before running the motor test, verify the Pixhawk serial device is available:
+
+```bash
+hostname
+ls -l /dev/ttyAMA0
+```
+
+If `/dev/ttyAMA0` exists, start MAVROS2 in one terminal:
+
+```bash
+cd ~/Quadcopter/drone_control_ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 run mavros mavros_node --ros-args -p fcu_url:=/dev/ttyAMA0:921600
+```
+
+In a second terminal, confirm MAVROS2 is connected:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/Quadcopter/drone_control_ros2_ws/install/setup.bash
+ros2 topic echo /mavros/state --once
+```
+
+Only proceed when the state output reports `connected: true`.
+
+With propellers removed and the frame secured, run:
+
+```bash
+ros2 run drone_control motor_test_mavros2
+```
+
+Do not use `scripts/run_mavros2_motor_test.sh` until its shell escaping and shutdown behavior have been verified.
 
 ---
 

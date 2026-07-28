@@ -1,0 +1,53 @@
+• Updated and rebuilt successfully. The motor interval is now 10 seconds, followed by 0.5 seconds at minimum throttle before disarming.
+
+  Run it after sourcing the rebuilt workspace:
+
+  cd ~/Quadcopter/drone_control_ros2_ws
+  source /opt/ros/humble/setup.bash
+  source install/setup.bash
+  ros2 run drone_control motor_test_mavros2
+
+
+  With propellers removed and the frame secured, rerun:
+
+  cd ~/Quadcopter/drone_control_ros2_ws
+  source /opt/ros/humble/setup.bash
+  source install/setup.bash
+  ros2 run drone_control motor_test_mavros2
+
+
+
+
+• I’ll first verify the ROS installation, workspace build, serial device, and MAVROS availability without arming anything. I will not start the motor test until you explicitly confirm that all propellers are
+  removed and the frame is secured.
+
+• Ran set +e
+  - /dev/ttyAMA0: missing
+  - No alternative Pixhawk serial device is visible
+
+  hostname
+  ls -l /dev/ttyAMA0
+
+  If /dev/ttyAMA0 exists, start MAVROS:
+
+  cd ~/Quadcopter/drone_control_ros2_ws
+  source /opt/ros/humble/setup.bash
+  source install/setup.bash
+  ros2 run mavros mavros_node --ros-args -p fcu_url:=/dev/ttyAMA0:921600
+
+  In a second SSH terminal, first confirm the connection:
+
+  source /opt/ros/humble/setup.bash
+  source ~/Quadcopter/drone_control_ros2_ws/install/setup.bash
+  ros2 topic echo /mavros/state --once
+
+  Do not proceed unless it reports connected: true. Then run:
+
+  ros2 run drone_control motor_test_mavros2
+
+  Do not use run_mavros2_motor_test.sh yet: it has broken shell escaping, and the C++ test has timing and disarming reliability problems. If you want me to proceed safely, reply confirming: “Propellers removed
+  and frame secured”, and paste the output of:
+
+  hostname
+  ls -l /dev/ttyAMA0
+
