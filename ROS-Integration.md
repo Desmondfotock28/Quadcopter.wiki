@@ -169,7 +169,7 @@ The hardware test confirms that MAVROS2 can command the Pixhawk and that the mot
 
 <p align="center">
   <img src="motor_test.gif" alt="Motor test outcome" width="800"/><br>
-  <b>Motor test outcome on the hardware platform, using the first 7 seconds of the test clip.</b>
+  <b>Motor test outcome on the hardware platform.</b>
 </p>
 
 ---
