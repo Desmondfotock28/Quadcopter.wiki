@@ -171,7 +171,7 @@ We consider the general **finite-horizon continuous-time optimal control problem
 **2. Optimal closed-loop controls with MS-NMPC**: 
 <p align="center">
   <img src="assets/ms_nmpc_motor_thrust_controls_rpi.svg" alt="Closed_loop trajectories" width="800"/><br>
-  <b> Simulation No.2: MS-MNPC closed-loop control trajectories.</b>
+  <b> Simulation No.2: MS-NMPC closed-loop control trajectories.</b>
 </p>
 
 ### Software-in-the-Loop (SIL) Validation

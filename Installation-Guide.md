@@ -95,7 +95,7 @@ cd ~/Quadcopter
 ros2 run drone_control motor_test_mavros2
 ```
 
-** Safety: Always remove propellers when testing!**
+**Safety: Always remove propellers when testing!**
 
 ---
 
