@@ -11,7 +11,7 @@ Validation record for the autonomous F450 quadcopter project. This page document
 The deployment architecture separates the onboard autonomy software from the flight controller safety layer. The NMPC ROS2 node runs on the Raspberry Pi 4B companion computer. The Pixhawk handles low-level motor output through PWM outputs and keeps the RC transmitter available as a safety fallback.
 
 <p align="center">
-  <img src="deployment_framework.png" alt="F450 quadcopter deployment framework" width="900"/><br>
+  <img src="deployment_framework1.png" alt="F450 quadcopter deployment framework" width="900"/><br>
   <b>Hardware deployment framework for Raspberry Pi, Pixhawk, and F450 motor-output validation.</b>
 </p>
 
