@@ -176,6 +176,11 @@ We consider the general **finite-horizon continuous-time optimal control problem
 
 ### Software-in-the-Loop (SIL) Validation
 
+<p align="center">
+  <img src="simulation_framework_update5.png" alt="Minimal representation of SIL Architecture with NMPC ROS 2 Node" width="800"/><br>
+  <b>Minimal representation of SIL Architecture with NMPC ROS 2 Node.</b>
+</p>
+
 After validating the controllers through numerical simulation and performance analysis, the next step is to assess their behavior in a more realistic environment using ROS2 and Gazebo with PX4 SITL.
 
 For complete SITL setup instructions, requirements, and installation steps, see [ROS Integration - SITL Simulation Setup](ROS-Integration#sitl-simulation-setup).
